@@ -50,6 +50,177 @@ window.STATE =
       "cache_write": 51878,
       "tokens": 10478,
       "hit": 95
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "orchestrator",
+      "origin": "claude-transcript",
+      "role": "orchestrator",
+      "ticket": null,
+      "agent": null,
+      "agent_type": null,
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 47,
+      "input": 110,
+      "output": 22281,
+      "cache_read": 7531732,
+      "cache_write": 414704,
+      "tokens": 22391,
+      "hit": 95
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "subagent",
+      "origin": "claude-subagents",
+      "role": "executor",
+      "ticket": "05",
+      "agent": "a17c4628634b7feb3",
+      "agent_type": "autopilot-executor",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 18,
+      "input": 36,
+      "output": 8353,
+      "cache_read": 783852,
+      "cache_write": 55857,
+      "tokens": 8389,
+      "hit": 93
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "subagent",
+      "origin": "claude-subagents",
+      "role": "executor",
+      "ticket": "04",
+      "agent": "a2e7b229d29e1de29",
+      "agent_type": "autopilot-executor",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 38,
+      "input": 76,
+      "output": 16410,
+      "cache_read": 1920052,
+      "cache_write": 63748,
+      "tokens": 16486,
+      "hit": 97
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "subagent",
+      "origin": "claude-subagents",
+      "role": "acceptance",
+      "ticket": null,
+      "agent": "a37ff491f245eb15d",
+      "agent_type": "autopilot-acceptance",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 10,
+      "input": 20,
+      "output": 4563,
+      "cache_read": 207799,
+      "cache_write": 23918,
+      "tokens": 4583,
+      "hit": 90
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "subagent",
+      "origin": "claude-subagents",
+      "role": "executor",
+      "ticket": null,
+      "agent": "a72253628e4a8ea50",
+      "agent_type": "autopilot-executor",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 11,
+      "input": 22,
+      "output": 5301,
+      "cache_read": 420316,
+      "cache_write": 61351,
+      "tokens": 5323,
+      "hit": 87
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "subagent",
+      "origin": "claude-subagents",
+      "role": "reviewer",
+      "ticket": null,
+      "agent": "a79407acb463cb570",
+      "agent_type": "autopilot-reviewer",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 15,
+      "input": 30,
+      "output": 13189,
+      "cache_read": 750824,
+      "cache_write": 80584,
+      "tokens": 13219,
+      "hit": 90
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "subagent",
+      "origin": "claude-subagents",
+      "role": "executor",
+      "ticket": null,
+      "agent": "a903a387ef6a95f64",
+      "agent_type": "autopilot-executor",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 36,
+      "input": 72,
+      "output": 33895,
+      "cache_read": 2823807,
+      "cache_write": 116618,
+      "tokens": 33967,
+      "hit": 96
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "subagent",
+      "origin": "claude-subagents",
+      "role": "executor",
+      "ticket": null,
+      "agent": "a932b977b154a434a",
+      "agent_type": "autopilot-executor",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 27,
+      "input": 56,
+      "output": 11084,
+      "cache_read": 1169713,
+      "cache_write": 56638,
+      "tokens": 11140,
+      "hit": 95
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "run": "2026-11-21-quality-and-spend",
+      "source": "subagent",
+      "origin": "claude-subagents",
+      "role": "executor",
+      "ticket": null,
+      "agent": "aac6e24689ef837f3",
+      "agent_type": "autopilot-executor",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "turns": 14,
+      "input": 28,
+      "output": 5893,
+      "cache_read": 561228,
+      "cache_write": 46344,
+      "tokens": 5921,
+      "hit": 92
     }
   ],
   "isolateTickets": false,
@@ -59,8 +230,8 @@ window.STATE =
   "skillDir": "C:/Users/crown/Downloads/Projects/Autopilot/skills/autopilot",
   "baseCommit": "85a5a44",
   "startedAt": "2026-11-21T02:22:26+01:00",
-  "updatedAt": "2026-11-21T12:00:03+01:00",
-  "finishedAt": "2026-11-21T12:00:04+01:00",
+  "updatedAt": "2026-11-28T14:52:26+01:00",
+  "finishedAt": "2026-11-28T14:52:26+01:00",
   "stages": [
     {
       "id": "preflight",
@@ -594,9 +765,10 @@ window.STATE =
     "2026-11-21T03:15:07+01:00",
     "2026-11-21T11:59:59+01:00",
     "2026-11-21T12:00:00+01:00",
-    "2026-11-21T12:00:03+01:00"
+    "2026-11-21T12:00:03+01:00",
+    "2026-11-28T14:52:26+01:00"
   ],
-  "rev": 42,
+  "rev": 43,
   "waiting": null,
   "waits": [],
   "log": [
@@ -901,6 +1073,12 @@ window.STATE =
       "k": "finish",
       "result": "land называет упавшие тесты, целевая проверка на land и полная на stage review/finish, doc-check, строка «план: N из M» в браузерной проверке",
       "problems": 1
+    },
+    {
+      "t": "2026-11-28T14:52:26+01:00",
+      "k": "finish",
+      "result": "красный land называет упавшие тесты; целевая проверка на land, полная на stage review и finish; ap.py doc-check; проверка «план: N из M» в браузере",
+      "problems": 1
     }
   ],
   "reqList": [
@@ -991,41 +1169,78 @@ window.STATE =
       "matched": 4
     }
   },
-  "result": "land называет упавшие тесты, целевая проверка на land и полная на stage review/finish, doc-check, строка «план: N из M» в браузерной проверке",
+  "result": "красный land называет упавшие тесты; целевая проверка на land, полная на stage review и finish; ap.py doc-check; проверка «план: N из M» в браузере",
   "skillVersion": "2.7.0",
   "spend": {
     "byRole": {
       "acceptance": {
-        "n": 1,
-        "input": 48,
-        "output": 10430,
-        "cache_read": 893430,
-        "cache_write": 51878,
-        "tokens": 10478,
+        "n": 2,
+        "input": 68,
+        "output": 14993,
+        "cache_read": 1101229,
+        "cache_write": 75796,
+        "tokens": 15061,
+        "hit": 94
+      },
+      "executor": {
+        "n": 6,
+        "input": 290,
+        "output": 80936,
+        "cache_read": 7678968,
+        "cache_write": 400556,
+        "tokens": 81226,
         "hit": 95
+      },
+      "reviewer": {
+        "n": 1,
+        "input": 30,
+        "output": 13189,
+        "cache_read": 750824,
+        "cache_write": 80584,
+        "tokens": 13219,
+        "hit": 90
       },
       "orchestrator": {
         "n": 1,
-        "input": 38,
-        "output": 9130,
-        "cache_read": 2353420,
-        "cache_write": 266764,
-        "tokens": 9168,
-        "hit": 90
+        "input": 110,
+        "output": 22281,
+        "cache_read": 7531732,
+        "cache_write": 414704,
+        "tokens": 22391,
+        "hit": 95
       }
     },
     "byModel": {
       "claude-sonnet-5-5": {
-        "n": 2,
-        "input": 86,
-        "output": 19560,
-        "cache_read": 3246850,
-        "cache_write": 318642,
-        "tokens": 19646,
-        "hit": 91
+        "n": 10,
+        "input": 498,
+        "output": 131399,
+        "cache_read": 17062753,
+        "cache_write": 971640,
+        "tokens": 131897,
+        "hit": 95
       }
     },
-    "byTicket": {}
+    "byTicket": {
+      "05": {
+        "n": 1,
+        "input": 36,
+        "output": 8353,
+        "cache_read": 783852,
+        "cache_write": 55857,
+        "tokens": 8389,
+        "hit": 93
+      },
+      "04": {
+        "n": 1,
+        "input": 76,
+        "output": 16410,
+        "cache_read": 1920052,
+        "cache_write": 63748,
+        "tokens": 16486,
+        "hit": 97
+      }
+    }
   },
   "history": [
     {
@@ -1458,6 +1673,6 @@ window.STATE =
     "problems": [
       "слепая приёмка: расхождения остались после 2 кругов (1 из 5)"
     ],
-    "byUser": null
+    "byUser": "Да, сдать"
   }
 }
