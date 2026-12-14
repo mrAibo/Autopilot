@@ -123,6 +123,8 @@ README = os.path.join(A, "README.md")
 PIDF = os.path.join(A, "serve.pid")
 LOG = os.path.join(A, "serve.log")
 TOKEN_FILE = "serve.token"
+# Стенды разработки (docs/autopilot/scope-and-labs.md): bootstrap и upgrade-tools их в проект не ставят.
+DEV_ONLY_TOOLS = frozenset(("bounded_api_pilot.py", "offline_supervisor.py", "offline_fixture_worker.py"))
 RUN_LOG_FAIL = os.path.join(A, "run-log.fail")
 LOCK = os.path.join(A, "state.lock")
 ANSWER_FILE = os.path.join(A, "serve.answer.json")   # ответ с кнопки дашборда; под `serve.*` в .gitignore, в state.js не попадает
@@ -1548,7 +1550,7 @@ def upgrade_tools(state, auto=False):
     try:
         for name in sorted(os.listdir(src)):
             old, new = os.path.join(A, name), os.path.join(src, name)
-            if not name.endswith(".py") or not os.path.isfile(new):
+            if not name.endswith(".py") or name in DEV_ONLY_TOOLS or not os.path.isfile(new):
                 continue
             with open(new, "rb") as f2:
                 data = f2.read()
@@ -4560,7 +4562,7 @@ def cmd_bootstrap(opt):
         os.makedirs(dest, exist_ok=True)
         for name in sorted(os.listdir(tools)):
             src, target = os.path.join(tools, name), os.path.join(dest, name)
-            if not name.endswith(".py") or not os.path.isfile(src):
+            if not name.endswith(".py") or name in DEV_ONLY_TOOLS or not os.path.isfile(src):
                 continue
             with open(src, "rb") as f:
                 data = f.read()

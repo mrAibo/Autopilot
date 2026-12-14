@@ -8,6 +8,11 @@ npx skills update autopilot -g
 
 ## Unreleased
 
+- **Strict guard, Write/Edit by a subagent:** in a strict run a subagent could edit run files through Write/Edit that its Bash may not touch — for example set a `manifest.md` row to `dropped`, which opened G1 (the plan contract ignores statuses by design). `write_decision` now gives a subagent the same fence as its Bash (`_is_protected_word`: anything under `.autopilot/`, `~/.autopilot/`, `.claude/agents/`); the main session keeps the old short list and still edits `manifest.md`. Regression test in `tests/test_claude_agent_guard.py`.
+- **Dev-only tools stay in the skill:** `bootstrap` and `upgrade-tools` no longer copy `bounded_api_pilot.py`, `offline_supervisor.py` and `offline_fixture_worker.py` into a project (`DEV_ONLY_TOOLS` in `ap.py`), as `docs/autopilot/bounded-api-pilot.md` and `offline-supervisor.md` already said. Copies already in a project are left alone.
+
+- **Subagent shell hints:** profiles of roles with Bash (executor, reviewer, acceptance; permanent and per-run, Claude and Codex) now say to run Python as `python -X utf8`, to put quoted or multi-line Python in a heredoc or a script file instead of `python -c`, and not to wait with `sleep` or call Monitor. Measured on 315 subagent journals: these were the most frequent repeated tool errors (cp1252 output, quoting and Windows-path escapes, unavailable tools); `agent_profiles.SHELL_HINTS`. Looping on one error was rare (6 agents, about 1% of spend), so no loop detector was added.
+
 ## 2.8.0 — Quality and spend of landing (2026-11-21)
 
 Quality and spend of landing (ADR 0035).

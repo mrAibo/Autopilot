@@ -124,6 +124,21 @@ class HookGuardTests(unittest.TestCase):
                     self.assertTrue(guard.is_protected(rel, str(self.root)))
             self.assertFalse(guard.is_protected("src/.Autopilot/state.js", str(self.root)))
 
+    def test_subagent_cannot_edit_run_folder_files_the_main_session_can(self):
+        # Регрессия: исполнитель ставил строке manifest.md статус dropped, и G1 открывался.
+        manifest = self.root / ".autopilot" / "2026-12-14-x" / "manifest.md"
+        for tool in ("Write", "Edit", "MultiEdit"):
+            sub = guard.decision({"tool_name": tool, "agent_id": "a1",
+                                  "tool_input": {"file_path": str(manifest)}}, self.root)
+            self.assertEqual(sub, (False, "Autopilot run files are protected in strict runs"), tool)
+            self.assertTrue(self.write(manifest, tool)[0], tool)          # главная сессия правит манифест
+        self.assertTrue(guard.decision({"tool_name": "Write", "agent_id": "a1", "tool_input": {
+            "file_path": str(self.root / "src" / "app.py")}}, self.root)[0])
+        self.state["strictRouting"] = False
+        self.save()
+        self.assertTrue(guard.decision({"tool_name": "Edit", "agent_id": "a1",
+                                        "tool_input": {"file_path": str(manifest)}}, self.root)[0])
+
     def test_other_files_and_finished_or_non_strict_runs_are_writable(self):
         self.assertTrue(self.write(self.root / "src" / "app.py")[0])
         self.assertTrue(self.write(self.root / ".autopilot" / "notes.md")[0])

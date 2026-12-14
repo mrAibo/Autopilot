@@ -340,7 +340,10 @@ class Bootstrap(Project):
         self.assertEqual(code, 0, out)
         self.assertIn("skillDir = " + self.skill, out)
         names = {n for n in os.listdir(os.path.join(self.skill, "tools")) if n.endswith(".py")}
-        self.assertTrue(names <= set(os.listdir(self.a)))
+        dev = {"bounded_api_pilot.py", "offline_supervisor.py", "offline_fixture_worker.py"}
+        self.assertTrue(dev <= names)                              # стенды разработки лежат в навыке,
+        self.assertTrue(names - dev <= set(os.listdir(self.a)))
+        self.assertFalse(dev & set(os.listdir(self.a)))            # но в проект не едут
         for name in ("dashboard.html", "index.html"):
             self.assertTrue(os.path.lexists(os.path.join(self.a, name)), name)
         self.assertFalse(os.path.exists(os.path.join(self.skill, "tools", "state.lock")))

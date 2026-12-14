@@ -116,8 +116,11 @@ def write_decision(payload, root):
     target = args.get("file_path") or args.get("notebook_path") if isinstance(args, dict) else None
     if not isinstance(target, str) or not target:
         return True, "No file target"
+    # A subagent gets the same fence as its Bash (manifest, tickets, ~/.autopilot); the main session
+    # keeps the short list: it edits manifest.md itself.
+    subagent = bool(payload.get("agent_id") or payload.get("agent_type"))
     try:
-        protected = is_protected(target, root)
+        protected = (subagent and _is_protected_word(target)) or is_protected(target, root)
     except ValueError:  # other drive on Windows: certainly outside the project
         return True, "Outside project"
     if not protected:
