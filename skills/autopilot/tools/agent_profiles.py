@@ -35,6 +35,18 @@ def role_description(role):
     }[role]
 
 
+# Самые частые повторные ошибки субагентов по журналам (замер 2026-12-14, 315 агентов): cp1252,
+# кавычки и пути Windows в `-c`, ожидание через sleep/Monitor. Только ролям с Bash.
+SHELL_HINTS = (
+    "Shell: run Python as `python -X utf8` (Windows console is cp1252); put multi-line or quoted "
+    "Python in a heredoc or a script file, not `python -c`/`bash -c`, and use forward slashes or raw "
+    "strings for Windows paths; do not wait with `sleep` or call tools you were not given (Monitor).")
+
+
+def shell_hints(role):
+    return SHELL_HINTS + "\n" if role != "explorer" else ""
+
+
 def claude_max_turns(role, text):
     if role != "executor":
         return 80
@@ -66,6 +78,7 @@ def definition(provider, name, role, route, ticket, text=""):
         + ("Git: never run `git stash`, `git reset` or `git checkout -- <paths of others>`; "
            "commit only with `git commit --only <files of your zone>`; "
            "run `git diff --cached --stat` before committing. " if role == "executor" else "")
+        + shell_hints(role)
         + "Task brief: " + ticket + "\n"
     )
     if provider == "anthropic":
@@ -132,7 +145,8 @@ def permanent_profiles():
                 "Never spawn nested agents, publish, deploy or leak secrets.\n"
                 + ("Git: never run `git stash`, `git reset` or `git checkout -- <paths of others>`; "
                    "commit only with `git commit --only <files of your zone>`; "
-                   "run `git diff --cached --stat` before committing.\n" if role == "executor" else ""))
+                   "run `git diff --cached --stat` before committing.\n" if role == "executor" else "")
+                + shell_hints(role))
         text = ("---\nname: " + name + "\ndescription: " + role_description(role) + "\n"
                 "tools: " + tools + "\n" + extra + "---\n\n" + body)
         out.append((Path(".claude/agents") / (name + ".md"), text))

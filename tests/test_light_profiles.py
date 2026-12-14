@@ -194,6 +194,22 @@ def transcript(path, *lines, raw=""):
     return path
 
 
+class ShellHints(unittest.TestCase):
+    """Подсказки об окружении (utf8, heredoc, без sleep/Monitor) — у ролей с Bash, у разведчика нет."""
+
+    def test_permanent_profiles_with_bash_carry_the_hints_and_explorer_does_not(self):
+        for path, text in agent_profiles.permanent_profiles():
+            has_bash = "Bash" in ROLES[path.stem]
+            self.assertEqual(agent_profiles.SHELL_HINTS in text, has_bash, path.stem)
+
+    def test_run_profiles_carry_the_hints_for_both_providers(self):
+        route = {"model": "claude-sonnet-5-5", "effort": "high"}
+        for provider in ("anthropic", "openai"):
+            for role in ("executor", "reviewer", "acceptance", "explorer"):
+                _, text = agent_profiles.definition(provider, "autopilot-x", role, route, "t/01.md")
+                self.assertEqual("python -X utf8" in text, role != "explorer", (provider, role))
+
+
 def reply(i, side=False, **usage):
     return {"type": "assistant", "isSidechain": side, "timestamp": "2026-11-16T10:00:00.000Z",
             "message": {"id": i, "role": "assistant", "model": "m", "usage": usage,
