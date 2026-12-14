@@ -88,6 +88,7 @@ import os
 import posixpath
 import re
 import secrets
+import shutil
 import socket
 import subprocess
 import sys
@@ -125,6 +126,21 @@ LOG = os.path.join(A, "serve.log")
 TOKEN_FILE = "serve.token"
 # Стенды разработки (docs/autopilot/scope-and-labs.md): bootstrap и upgrade-tools их в проект не ставят.
 DEV_ONLY_TOOLS = frozenset(("bounded_api_pilot.py", "offline_supervisor.py", "offline_fixture_worker.py"))
+# Карта кода graphify (по желанию): исполнитель спрашивает её до Read/Grep (prompts/executor.md); без неё — как раньше.
+GRAPHIFY_GRAPH = os.path.join("graphify-out", "graph.json")
+# Без .autopilot/: там копии инструментов, каждый модуль попал бы в граф дважды (замер 2026-12-14).
+GRAPHIFY_BUILD = "graphify extract . --code-only --exclude .autopilot"
+
+
+def graphify_note():
+    """Строка `init` о graphify или None, когда карта уже построена. Только совет: ничего не ставит и не строит."""
+    if not shutil.which("graphify"):
+        return ("для экономии токенов можно поставить graphify — карту кода для исполнителей: "
+                "`uv tool install graphifyy` (не находится — `uv tool update-shell`), затем `%s`; "
+                "без него всё работает как раньше" % GRAPHIFY_BUILD)
+    if not os.path.isfile(os.path.join(ROOT, GRAPHIFY_GRAPH)):
+        return "graphify есть, карты кода нет: `%s` (локально, без ключей и модели)" % GRAPHIFY_BUILD
+    return None
 RUN_LOG_FAIL = os.path.join(A, "run-log.fail")
 LOCK = os.path.join(A, "state.lock")
 ANSWER_FILE = os.path.join(A, "serve.answer.json")   # ответ с кнопки дашборда; под `serve.*` в .gitignore, в state.js не попадает
@@ -1432,6 +1448,8 @@ def ensure_gitignore():
                ".autopilot/worktrees/", ".autopilot/model-capabilities.json",
                ".autopilot/history-cache.json",
                ".claude/agents/autopilot-*.md", ".codex/agents/autopilot-*.toml"]
+    if shutil.which("graphify"):
+        entries.append("graphify-out/")               # карта кода — не в коммит и не «грязь» для land
     existing = {line.strip() for line in text.splitlines()}
     missing = [entry for entry in entries if entry not in existing]
     if not missing:
@@ -5143,6 +5161,10 @@ def main():
         hint = context_hint()
         if hint:
             notes.append(hint)
+        if cmd == "init":
+            hint = graphify_note()
+            if hint:
+                notes.append(hint)
     r = state.get("requirements") or {}
     lines = ["%s · %s · требований %s, готово %s" % (snap, srv, r.get("total", 0), r.get("done", 0))]
     lines += ["  " + (line if line[:1] in ("!", "?", "↑") else "· " + line) for line in notes]

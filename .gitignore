@@ -32,3 +32,4 @@ state.lock
 .playwright-mcp/
 mockups/dashboard-2026/shots/*
 !mockups/dashboard-2026/shots/thumb-*.png
+graphify-out/

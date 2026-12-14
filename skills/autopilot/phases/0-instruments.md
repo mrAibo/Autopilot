@@ -41,6 +41,8 @@ A line starting with **`↑`** is a hint: put it into the opening block as it is
 
 Also say once, in one line, that the main session's model is the biggest cost driver and Sonnet is recommended for the build (`/model` switches it); never block, never ask. For a complex or fuzzy idea Opus can plan first; the offer to build in a fresh Sonnet chat comes at the end of Phase 4 (`phases/4-plan.md`), not here.
 
+A `·` line about **graphify** (a local code map that saves executors' searches) goes into the opening block once, as it is: never ask, never insist, never install or build it yourself. No graphify means the run goes the old way; with `graphify-out/graph.json` in place `init` says nothing and executors use it (`prompts/executor.md`).
+
 ## 3. Open it once, yourself
 
 Immediately after `init`, before Phase 1 asks anything.
