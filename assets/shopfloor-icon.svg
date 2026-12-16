@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="8 8 112 112" role="img" aria-label="Shopfloor">
+  <title>Shopfloor</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#g)"/>
+  <path d="M30 50 C 44 34, 62 32, 82 42" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+  <circle cx="30" cy="50" r="6" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="26" y="68" width="16" height="16" rx="4" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="48" y="62" width="22" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.6"/>
+  <rect x="76" y="52" width="32" height="32" rx="7" fill="#FFFFFF"/>
+  <path d="M84 68.5 l5.5 5.5 l10 -11" fill="none" stroke="#4F46E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="20" y="88" width="88" height="14" rx="7" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="30" cy="95" r="2.5" fill="#FFFFFF"/>
+  <circle cx="64" cy="95" r="2.5" fill="#FFFFFF"/>
+  <circle cx="98" cy="95" r="2.5" fill="#FFFFFF"/>
+</svg>

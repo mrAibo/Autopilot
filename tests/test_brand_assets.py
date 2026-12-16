@@ -26,7 +26,7 @@ class BrandingSmoke(unittest.TestCase):
         dashboard = (ROOT / "skills/shopfloor/phases/dashboard-template.html").read_text(encoding="utf-8")
         self.assertIn('<symbol id="ap-mark"', dashboard)
         self.assertIn('class="brandmark"', dashboard)
-        self.assertIn('<span class="wordmark"><span>auto</span><b>pilot</b></span>', dashboard)
+        self.assertIn('<span class="wordmark"><span>shop</span><b>floor</b></span>', dashboard)
         self.assertNotIn(".png", dashboard)
         self.assertNotIn('class="rail-symbol"', dashboard)
 

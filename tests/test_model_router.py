@@ -581,11 +581,16 @@ class ScaleTableMatchesRouter(unittest.TestCase):
     ROOT = SRC.parents[3]
     DOCS = ("docs/autopilot/model-routing.md", "README.md", "README.ru.md", "README.de.md")
     ZONES = {"code": "src/app.py", "sensitive": "src/auth/login.py", "docs": "docs/guide.md"}
+    # The English and German READMEs translate the class and risk values the planner writes in Russian.
+    CLASS = {"mechanical": "механический", "ordinary": "обычный", "complex": "сложный",
+             "mechanisch": "механический", "normal": "обычный", "komplex": "сложный"}
+    RISK = {"normal": "обычный", "high": "высокий", "any": "любой", "hoch": "высокий", "beliebig": "любой"}
 
     def rows(self, doc):
         text = (self.ROOT / doc).read_text(encoding="utf-8")
         cells = [[c.strip() for c in line.strip().strip("|").split("|")] for line in text.splitlines() if line.startswith("|")]
-        return [c for c in cells if len(c) == 6 and c[0] in self.ZONES]
+        return [[c[0], self.CLASS.get(c[1], c[1]), self.RISK.get(c[2], c[2])] + c[3:]
+                for c in cells if len(c) == 6 and c[0] in self.ZONES]
 
     def test_every_table_row_is_what_choose_route_returns(self):
         for doc in self.DOCS:

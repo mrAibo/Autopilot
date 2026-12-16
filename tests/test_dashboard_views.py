@@ -736,7 +736,7 @@ class TemplateStrings(unittest.TestCase):
         self.assertIn("#06B6D4", self.html)
         self.assertEqual(self.html.count('class="brandmark"'), 1)
         self.assertEqual(self.html.count('<div class="brand">${BRAND_MARK}'), 2)  # header and bootFail
-        self.assertIn('<span class="wordmark"><span>auto</span><b>pilot</b></span>', self.html)
+        self.assertIn('<span class="wordmark"><span>shop</span><b>floor</b></span>', self.html)
         rail = self.html.split('class="rail-brand"')[1].split("</div>")[0]
         self.assertIn("${BRAND_SVG}", rail)
         self.assertNotIn(">A</span>", rail)
