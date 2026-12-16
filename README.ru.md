@@ -65,8 +65,8 @@ Shopfloor — фреймворк разработки, skill, который б�
   <a href="assets/ru/dashboard-31-narrow.png"><img src="assets/ru/dashboard-31-narrow.png" width="230" alt="Dashboard 3.1 — узкий экран, демонстрационные данные"></a>
 </p>
 
-<p align="center"><sub>Dashboard 3.1 · актуальный шаблон 2.3 · синтетические демонстрационные данные</sub></p>
-<p align="center"><a href="assets/ru/dashboard-31-models.png"><img src="assets/ru/dashboard-31-models.png" width="830" alt="Shopfloor 2.3 models, token usage and isolated worktrees; synthetic demo"></a></p>
+<p align="center"><sub>Dashboard 3.1 · шаблон 2.8, дизайн Aurora · синтетические демонстрационные данные</sub></p>
+<p align="center"><a href="assets/ru/dashboard-31-models.png"><img src="assets/ru/dashboard-31-models.png" width="830" alt="Shopfloor 2.8: модели, расход токенов и рабочие копии; демонстрационные данные"></a></p>
 
 **И вы всё время видите, что происходит.** В начале сборки агент сам открывает дашборд — один HTML-файл, который не надо искать и запускать. Цвет шапки сразу говорит, что происходит: синяя — сборка работает, оранжевая — она ждёт вашего ответа, зелёная — сдано. Ниже — что делается прямо сейчас, сколько ещё осталось, каждый таск цветной полосой и каждое ваше требование вашими же словами. Таймеры идут вживую, страница обновляется сама, интернет не нужен.
 

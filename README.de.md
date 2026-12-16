@@ -65,8 +65,8 @@ Was **nicht** behauptet wird: Eine gemessene Zahl „X % weniger Tokens“ gibt 
   <a href="assets/dashboard-31-narrow.png"><img src="assets/dashboard-31-narrow.png" width="230" alt="Dashboard 3.1, schmales Layout mit synthetischen Daten"></a>
 </p>
 
-<p align="center"><sub>Dashboard 3.1 · aktuelle 2.3-Vorlage · synthetische Demonstrationsdaten</sub></p>
-<p align="center"><a href="assets/dashboard-31-models.png"><img src="assets/dashboard-31-models.png" width="830" alt="Shopfloor 2.3: Modelle, Token-Verbrauch und isolierte Worktrees; synthetische Demo"></a></p>
+<p align="center"><sub>Dashboard 3.1 · Vorlage 2.8, Design Aurora · synthetische Demonstrationsdaten</sub></p>
+<p align="center"><a href="assets/dashboard-31-models.png"><img src="assets/dashboard-31-models.png" width="830" alt="Shopfloor 2.8: Modelle, Token-Verbrauch und Worktrees; synthetische Demo"></a></p>
 
 **Und du siehst jederzeit, was gerade passiert.** Zu Beginn des Baus öffnet der Agent das Dashboard selbst — eine einzelne HTML-Datei, die du weder suchen noch starten musst. Die Farbe der Kopfzeile zeigt den Zustand auf einen Blick: blau — der Bau läuft, orange — er wartet auf deine Antwort, grün — fertig. Darunter: was gerade passiert, wie viel noch übrig ist, jede Aufgabe als farbiger Balken und jede deiner Anforderungen in deinen eigenen Worten. Die Zeitmesser laufen live, die Seite aktualisiert sich selbst, Internet ist nicht nötig.
 

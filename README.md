@@ -65,8 +65,8 @@ What is *not* claimed: there is no measured "X% fewer tokens" figure. The extra 
   <a href="assets/dashboard-31-narrow.png"><img src="assets/dashboard-31-narrow.png" width="230" alt="Dashboard 3.1, narrow layout using synthetic data"></a>
 </p>
 
-<p align="center"><sub>Dashboard 3.1 · current 2.3 template · synthetic demonstration data</sub></p>
-<p align="center"><a href="assets/dashboard-31-models.png"><img src="assets/dashboard-31-models.png" width="830" alt="Shopfloor 2.3 models, token usage and isolated worktrees; synthetic demo"></a></p>
+<p align="center"><sub>Dashboard 3.1 · 2.8 template, Aurora design · synthetic demonstration data</sub></p>
+<p align="center"><a href="assets/dashboard-31-models.png"><img src="assets/dashboard-31-models.png" width="830" alt="Shopfloor 2.8: models, token usage and worktrees; synthetic demo"></a></p>
 
 **And you can always see what's going on.** At the start of a build the agent opens the dashboard itself — a single HTML file you never have to find or launch. The header colour tells you the state at a glance: blue — the build is running, orange — it's waiting for your answer, green — done. Below: what is happening right now, how much is left, every task as a coloured bar and every one of your requirements in your own words. Timers tick live, the page refreshes itself, no internet needed.
 
