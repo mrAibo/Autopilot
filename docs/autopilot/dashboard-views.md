@@ -15,7 +15,7 @@ Names: Aurora, Report, Pulse, Terminal, Blueprint, Bento (Russian: Аврора,
 
 ## Registry
 
-Everything is in `skills/autopilot/phases/dashboard-template.html`:
+Everything is in `skills/shopfloor/phases/dashboard-template.html`:
 
 - `DESIGNS` — array of `{id, no, name:{ru,en}, tagline:{ru,en}, accent:'#rrggbb', scheme:'dark'|'light'|'both', tags:[...]}`, in the order of the table above; `DESIGN_IDS = DESIGNS.map(d => d.id)`;
 - `DESIGN_KEY = 'autopilot-design'` (the `localStorage` key), `DEFAULT_DESIGN = 'aurora'`;
@@ -63,7 +63,7 @@ Special elements are pure functions of the state that return `''` when there is 
 Two optional state fields add to the page: `landedWith` turns the header into «Сдано с оговорками» / "Landed with caveats" with the list of `problems`; `opusApproval` adds an «Opus включён» / "Opus enabled" line. Without them the page is as before. Projects keep their own copy of the page, so a skill update does not change it. Run:
 
 ```bash
-python3 skills/autopilot/tools/dashboard_upgrade.py --project <PROJECT_DIR> [--dry-run]
+python3 skills/shopfloor/tools/dashboard_upgrade.py --project <PROJECT_DIR> [--dry-run]
 ```
 
 It checks the slug, embeds the current `state.js` snapshot, backs up the old page and swaps it atomically. The run is not reset.

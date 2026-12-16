@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 
-MODULE = Path(__file__).resolve().parents[1] / "skills/autopilot/tools/repo_doctor.py"
+MODULE = Path(__file__).resolve().parents[1] / "skills/shopfloor/tools/repo_doctor.py"
 spec = importlib.util.spec_from_file_location("repo_doctor", MODULE)
 doctor = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(doctor)

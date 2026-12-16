@@ -3,7 +3,7 @@ import pathlib
 import sys
 import unittest
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "skills" / "autopilot" / "tools"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "skills" / "shopfloor" / "tools"))
 import scheduler
 
 

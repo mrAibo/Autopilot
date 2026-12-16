@@ -1,6 +1,6 @@
 # Measuring the cost of a run
 
-Two ways to see what an Autopilot run spent. Both give **estimates, not charges**: `cost.usage` is a
+Two ways to see what an Shopfloor run spent. Both give **estimates, not charges**: `cost.usage` is a
 list-price estimate and says nothing about what a subscription is billed.
 
 | Method | Tool | Needs | Best for |
@@ -91,9 +91,9 @@ What this shows, and what it does not:
 - One run per variant, three tiny tickets: treat these numbers as direction, not precision. Larger projects shift the share toward subagents, where routing matters more.
 
 
-## Measured: does a local code graph make `/autopilot audit` cheaper? (2026-10-30)
+## Measured: does a local code graph make `/shopfloor audit` cheaper? (2026-10-30)
 
-Question: would [graphify](https://github.com/Graphify-Labs/graphify) (Apache-2.0, local tree-sitter code graph, no LLM, no cloud) cut the cost of an audit? Project: a copy of a real Python repo, ~92k lines / 274 source files (graph: 7,079 nodes, 19,685 edges, built in 17 s with `graphify update .`). Headless `claude -p "/autopilot audit" --model sonnet --output-format json`, one run per variant, so direction, not precision (`total_cost_usd`, list-price estimates).
+Question: would [graphify](https://github.com/Graphify-Labs/graphify) (Apache-2.0, local tree-sitter code graph, no LLM, no cloud) cut the cost of an audit? Project: a copy of a real Python repo, ~92k lines / 274 source files (graph: 7,079 nodes, 19,685 edges, built in 17 s with `graphify update .`). Headless `claude -p "/shopfloor audit" --model sonnet --output-format json`, one run per variant, so direction, not precision (`total_cost_usd`, list-price estimates).
 
 | Run | Total USD | Sonnet | Haiku | Turns | Findings | Graph actually queried |
 |---|---:|---:|---:|---:|---:|---|

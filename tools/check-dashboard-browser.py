@@ -21,7 +21,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "skills" / "autopilot" / "phases" / "dashboard-template.html"
+TEMPLATE = ROOT / "skills" / "shopfloor" / "phases" / "dashboard-template.html"
 
 
 def fixture():

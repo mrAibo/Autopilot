@@ -2,7 +2,7 @@
 import os
 import unittest
 
-SKILL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills", "autopilot")
+SKILL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills", "shopfloor")
 
 # (файл, фраза): без неё правка потеряна.
 PHRASES = [

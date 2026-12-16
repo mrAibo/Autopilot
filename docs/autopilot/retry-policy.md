@@ -1,6 +1,6 @@
-# Repair and retry triage (Autopilot 2.3)
+# Repair and retry triage (Shopfloor 2.3)
 
-The deterministic policy in \`skills/autopilot/tools/retry_policy.py\` distinguishes:
+The deterministic policy in \`skills/shopfloor/tools/retry_policy.py\` distinguishes:
 environment, dependency, requirements, tests, reasoning, security, unknown.
 
 **Never upgrade a model merely because a command failed.** Missing network, disk,

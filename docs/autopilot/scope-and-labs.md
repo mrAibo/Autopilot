@@ -1,4 +1,4 @@
-# Autopilot 2.3 — product scope versus research tools
+# Shopfloor 2.3 — product scope versus research tools
 
 Source of truth: [original brief](../../brief.md) (2026-10-25). The current audited [R01–R06 stable-release readiness matrix](release-readiness.md) separates implementation, host observation and live provider validation.
 The brief expressly says: **do not rewrite the project; preserve the CLI;
@@ -24,18 +24,18 @@ standalone API service.
 contract over all requirement IDs, exact wording and rationale (including
 constraints) plus the file names and bytes of each planned ticket. Normal
 progress columns of `manifest.md` may still change during execution.
-Before `finish`, Autopilot requires this contract to match and checks
+Before `finish`, Shopfloor requires this contract to match and checks
 the plan again; missing/replaced/deleted tasks, duplicate requirement IDs
 and even `done` requirements with no owner block release. After a changed
 plan passes another `check-plan`, saved G1/G2/G4 approvals are revoked and
 blind acceptance must be repeated. An identical re-check preserves approvals.
 Older in-progress 2.3-dev states without the contract must rerun
 `ap.py check-plan` and renew G1/G2/G4 acceptance if their earlier G3 was green. This is a Git/project
-consistency gate, not a cryptographic signature or real-model attestation. The normal `/autopilot` route does not require an
+consistency gate, not a cryptographic signature or real-model attestation. The normal `/shopfloor` route does not require an
 OpenAI API key, Python SDK, an HTTP worker, a background supervisor or
 a separate experimental runtime.
 
-**Native-GUI limitation and safe fallback:** A new run may explicitly choose the [`--sequential-host` mode](sequential-host.md) when named subagents are unavailable. It enforces one prepared/active ticket, detached Git worktree and independent baseline-tracked Python unittest evidence at `finalize`/`land`/`done`, without a fake native agent profile or model dispatch. This qualifies the **host test/Git protocol**, not a real GUI-selected model, effort or subscription cost. The user must confirm those outside Autopilot or stop. Default normal flows and existing run states are not automatically converted.
+**Native-GUI limitation and safe fallback:** A new run may explicitly choose the [`--sequential-host` mode](sequential-host.md) when named subagents are unavailable. It enforces one prepared/active ticket, detached Git worktree and independent baseline-tracked Python unittest evidence at `finalize`/`land`/`done`, without a fake native agent profile or model dispatch. This qualifies the **host test/Git protocol**, not a real GUI-selected model, effort or subscription cost. The user must confirm those outside Shopfloor or stop. Default normal flows and existing run states are not automatically converted.
 
 ## Optional, not the product's default execution path
 
@@ -69,7 +69,7 @@ benefit**.
    directly demonstrated regression in the default user journey.
 2. Prefer a small test and patch to another dispatcher, integration,
    framework or install requirement.
-3. Do not introduce a new paid dependency merely to validate Autopilot.
+3. Do not introduce a new paid dependency merely to validate Shopfloor.
 4. Treat account catalog, model pin, CI success and GUI skill discovery
    as distinct claims; none alone proves native child-agent execution.
 5. Stable 2.3 requires the brief's R01–R06 gates, not passing optional

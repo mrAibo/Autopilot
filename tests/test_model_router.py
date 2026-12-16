@@ -5,7 +5,7 @@ import pathlib
 import tempfile
 import unittest
 
-SRC = pathlib.Path(__file__).resolve().parents[1] / "skills/autopilot/tools/model_router.py"
+SRC = pathlib.Path(__file__).resolve().parents[1] / "skills/shopfloor/tools/model_router.py"
 spec = importlib.util.spec_from_file_location("model_router", SRC)
 router = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(router)

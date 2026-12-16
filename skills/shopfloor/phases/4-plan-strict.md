@@ -12,6 +12,6 @@ Claude Code reads `.claude/agents/` and the project hooks at session start; a pr
 2. Both hooks: `python3 .autopilot/claude_agent_guard.py --install-hook --root .` and `python3 .autopilot/claude_attest.py --install-hook --root .`.
 3. No new commit — `.claude/` and the role brief stay out of the plan commit. `ap.py ask stop --note "новый чат: агенты зарегистрированы"`, then, in the user's language, as a **required** step that replaces the cost hint below:
 
-   «Агенты сборки зарегистрированы, но Claude Code видит их только в новой сессии. Открой новый чат в этой папке (дешевле на Sonnet) и напиши `/autopilot` — сборка продолжится с этого места. Здесь сборка не пойдёт.» / "The build agents are registered, but Claude Code only sees them in a new session. Open a new chat in this folder (Sonnet is cheaper) and type `/autopilot` — the build resumes from here. It cannot run in this chat."
+   «Агенты сборки зарегистрированы, но Claude Code видит их только в новой сессии. Открой новый чат в этой папке (дешевле на Sonnet) и напиши `/shopfloor` — сборка продолжится с этого места. Здесь сборка не пойдёт.» / "The build agents are registered, but Claude Code only sees them in a new session. Open a new chat in this folder (Sonnet is cheaper) and type `/shopfloor` — the build resumes from here. It cannot run in this chat."
 
 In every mode, full included, this is a stop: without the new session the build cannot dispatch a single agent — say so plainly, never carry on with `general-purpose`, a built-in agent, another ticket's profile or `--sequential-host`.

@@ -238,7 +238,7 @@ class Docs(unittest.TestCase):
     def test_executor_rules_in_prompt_and_profile(self):
         _, body = agent_profiles.definition("anthropic", "autopilot-executor-01-x", "executor",
                                             {"model": "haiku", "effort": "low"}, "t.md")
-        for text in (doc("skills", "autopilot", "prompts", "executor.md"), body):
+        for text in (doc("skills", "shopfloor", "prompts", "executor.md"), body):
             for needle in ("git stash", "git reset", "git checkout -- ",
                            "git commit --only", "git diff --cached --stat"):
                 self.assertIn(needle, text)
@@ -254,14 +254,14 @@ class Docs(unittest.TestCase):
         text = doc("docs", "autopilot", "claude-code.md")
         for needle in ("R04b", "attestations.jsonl", "eval"):
             self.assertIn(needle, text)
-        pre = doc("skills", "autopilot", "phases", "0-preflight.md")
+        pre = doc("skills", "shopfloor", "phases", "0-preflight.md")
         self.assertIn("advisorModel", pre)
         self.assertIn("CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1", pre)
         self.assertLess(pre.index("ap.py claude-version"), pre.index("## 4. Instruments"))
 
     def test_limit_resume_rule_documented(self):
         for name in ("0-resume.md", "5-repair.md"):
-            text = doc("skills", "autopilot", "phases", name)
+            text = doc("skills", "shopfloor", "phases", name)
             for needle in ("git status", "git diff", "SendMessage", "do not start a new one",
                            "Uncommitted edits", "5-hour", "weekly", "Ultra"):
                 self.assertIn(needle, text, name)

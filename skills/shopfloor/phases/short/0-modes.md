@@ -3,7 +3,7 @@
 Working digest of `phases/0-modes.md`. **Read the full text only if something below is not enough** (the opening block, the trigger words, the mid-run rules).
 
 - `audit` as the first word is not a mode: it routes to `phases/audit.md`.
-- After `/autopilot`: **mode** (`full` · `semi` default · `interview` · `manual`), **depth** (`strict` · normal default · `deep`), everything else is the brief. Bare words, any order, both optional.
+- After `/shopfloor`: **mode** (`full` · `semi` default · `interview` · `manual`), **depth** (`strict` · normal default · `deep`), everything else is the brief. Bare words, any order, both optional.
 - Gates by mode: full none · semi questions on genuine forks only · interview all questions · manual the same + `ap.py ask spec` and `ap.py ask plan` (explicit «ок», chat or dashboard button, `ap.py await`). `interview` asks about the product, `manual` adds approval of the two process artifacts.
 - Ambiguity → semi. A mode word contradicting the sentence wins; two mode words → ask which, one line. Switch mid-run applies from the next phase, one line of acknowledgement.
 - Instructions in the brief (stack, budget, «без базы данных», deadline) are requirements in the manifest; they never replace a phase.

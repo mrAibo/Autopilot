@@ -1,4 +1,4 @@
-# Provider spending guard and recorded token audit (Autopilot 2.3.0-dev)
+# Provider spending guard and recorded token audit (Shopfloor 2.3.0-dev)
 
 ## Why real paid calls are blocked
 

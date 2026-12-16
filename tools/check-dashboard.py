@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PAGE = ROOT / "skills" / "autopilot" / "phases" / "dashboard-template.html"
+PAGE = ROOT / "skills" / "shopfloor" / "phases" / "dashboard-template.html"
 
 
 def main():

@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 class BrandingSmoke(unittest.TestCase):
     def test_dashboard_uses_new_wordmark_in_both_states(self):
-        dashboard = (ROOT / "skills/autopilot/phases/dashboard-template.html").read_text(encoding="utf-8")
+        dashboard = (ROOT / "skills/shopfloor/phases/dashboard-template.html").read_text(encoding="utf-8")
         self.assertNotIn("const LOGO =", dashboard)
         self.assertNotIn('class="logo"', dashboard)
         self.assertEqual(dashboard.count('<div class="brand"'), 2)
@@ -23,7 +23,7 @@ class BrandingSmoke(unittest.TestCase):
         self.assertIn("bv.textContent = typeof v === 'string'", dashboard)
 
     def test_dashboard_logo_is_inline_symbol_not_a_picture(self):
-        dashboard = (ROOT / "skills/autopilot/phases/dashboard-template.html").read_text(encoding="utf-8")
+        dashboard = (ROOT / "skills/shopfloor/phases/dashboard-template.html").read_text(encoding="utf-8")
         self.assertIn('<symbol id="ap-mark"', dashboard)
         self.assertIn('class="brandmark"', dashboard)
         self.assertIn('<span class="wordmark"><span>auto</span><b>pilot</b></span>', dashboard)
@@ -35,9 +35,9 @@ class BrandingSmoke(unittest.TestCase):
             with self.subTest(readme=name):
                 markdown = (ROOT / name).read_text(encoding="utf-8")
                 # Upstream's inherited PNG wordmarks must not come back; our own SVG logo is allowed.
-                self.assertNotIn("autopilot-logo-light.png", markdown)
-                self.assertNotIn("autopilot-logo-dark.png", markdown)
-                for logo in ("assets/autopilot-logo-light.svg", "assets/autopilot-logo-dark.svg"):
+                self.assertNotIn("shopfloor-logo-light.png", markdown)
+                self.assertNotIn("shopfloor-logo-dark.png", markdown)
+                for logo in ("assets/shopfloor-logo-light.svg", "assets/shopfloor-logo-dark.svg"):
                     self.assertIn(logo, markdown)
                     self.assertTrue((ROOT / logo).is_file(), logo)
                 self.assertIn("dashboard-31-models.png", markdown)

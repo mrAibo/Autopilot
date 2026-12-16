@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Число тестов unittest и его подстановка в документы.
 
-    python3 skills/autopilot/tools/test_count.py            # напечатать число
-    python3 skills/autopilot/tools/test_count.py --write    # подставить между маркерами
-    python3 skills/autopilot/tools/test_count.py --check    # код 1, если в документах другое число
+    python3 skills/shopfloor/tools/test_count.py            # напечатать число
+    python3 skills/shopfloor/tools/test_count.py --write    # подставить между маркерами
+    python3 skills/shopfloor/tools/test_count.py --check    # код 1, если в документах другое число
 
 Маркеры: <!-- tests:count -->N<!-- /tests:count --> в AGENTS.md и трёх README. Файл без маркеров
 не меняется. Тесты только собираются (countTestCases), не запускаются: пропущенные входят в число.

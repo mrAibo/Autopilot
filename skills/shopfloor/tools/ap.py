@@ -146,8 +146,8 @@ LOCK = os.path.join(A, "state.lock")
 ANSWER_FILE = os.path.join(A, "serve.answer.json")   # ответ с кнопки дашборда; под `serve.*` в .gitignore, в state.js не попадает
 BEGIN, END = "/*STATE-BEGIN*/", "/*STATE-END*/"
 WIN = os.name == "nt"
-REPO = "mrAibo/Autopilot"
-REMOTE_SKILL = "https://raw.githubusercontent.com/%s/main/skills/autopilot/SKILL.md" % REPO
+REPO = "mrAibo/Shopfloor"
+REMOTE_SKILL = "https://raw.githubusercontent.com/%s/main/skills/shopfloor/SKILL.md" % REPO
 STOP_DELAY = 12
 BEATS_KEPT = 2000
 LOG_KEPT = 300
@@ -1373,7 +1373,7 @@ def check_update(state):
     home = _norm(os.path.expanduser("~"))
     flag = " -g" if _norm(skill).startswith(home + "/.") else ""
     v = lambda t: ".".join(map(str, t))
-    return ("вышла версия Autopilot %s (у тебя %s): npx skills update autopilot%s · "
+    return ("вышла версия Shopfloor %s (у тебя %s): npx skills update shopfloor%s · "
             "что нового — github.com/%s/blob/main/CHANGELOG.md"
             % (v(remote), v(local) if local else "без номера", flag, REPO))
 
@@ -3409,7 +3409,7 @@ def cmd_handoff(state, opt):
     if limit <= 0 or n is None or n <= limit:
         return _handoff_say(0, "контекст в норме или не измерен — продолжаем здесь")
     return _handoff_say(3, "СТОП: контекст %d тыс. токенов. Скажи пользователю одной строкой: «План готов и сохранён. "
-                        "Открой новый чат в этой папке и напиши `/autopilot` — сборка продолжится с этого места.» "
+                        "Открой новый чат в этой папке и напиши `/shopfloor` — сборка продолжится с этого места.» "
                         "Если новый чат спросит, в каком окне идёт сборка, ответь: продолжает новое окно (этот чат больше не пишет). "
                         "`stage build` здесь не запускай" % round(n / 1000))
 
@@ -4755,7 +4755,7 @@ def context_hint():
     n = last_context_tokens() if limit > 0 else None
     if n is None or n <= limit:
         return ""
-    return ("↑ контекст этого чата %d тыс. токенов: каждый шаг его перечитывает. `/autopilot` в новом чате "
+    return ("↑ контекст этого чата %d тыс. токенов: каждый шаг его перечитывает. `/shopfloor` в новом чате "
             "продолжит сборку с этого места, это дешевле" % round(n / 1000))
 
 

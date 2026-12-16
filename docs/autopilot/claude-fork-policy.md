@@ -20,7 +20,7 @@ Strict routing protects against **the orchestrating Claude** delegating work to 
 | Path | Who starts it | Covered today? |
 |---|---|---|
 | Agent call with `subagent_type: autopilot-…` | Claude | yes: guard + attestation + T07 gate |
-| Agent call that forks (no or non-Autopilot `subagent_type`) | Claude | yes: the guard denies any name outside the `autopilot-…` regex |
+| Agent call that forks (no or non-Shopfloor `subagent_type`) | Claude | yes: the guard denies any name outside the `autopilot-…` regex |
 | `/subtask`, `/fork` typed in chat | owner | **no** |
 
 So the gap is an **owner action**, not an orchestrator escape. Its real risk: the owner forks while a ticket is open, the fork edits the ticket's zone on the main model, and the routed agent's attestation still exists, so `ticket done` passes for work the routed model did not do.
@@ -29,7 +29,7 @@ So the gap is an **owner action**, not an orchestrator escape. Its real risk: th
 
 1. **Document only.** Add to `claude-code.md`: "strict runs do not cover `/subtask` or `/fork`; do not fork while tickets are in progress." Cost: docs only. Leaves the false-done risk above.
 2. **Belt and braces for Claude-started forks.** Add `"Agent(fork)"` to `permissions.deny` when the guard hook is installed. The guard already denies these, but a settings-level deny is another, independent layer. Cost: a few lines in `claude_agent_guard.install_hook` + 1 test.
-3. **Block typed forks.** Add a `UserPromptSubmit` hook (installed with the guard) that, during an active strict run, blocks prompts whose first token is `/subtask` or `/fork`, with the reason "strict Autopilot run: forks bypass routing". Cost: a small handler + tests. **Requires a live check first**: if built-in commands never reach `UserPromptSubmit`, this option does nothing, and must not be described as protection.
+3. **Block typed forks.** Add a `UserPromptSubmit` hook (installed with the guard) that, during an active strict run, blocks prompts whose first token is `/subtask` or `/fork`, with the reason "strict Shopfloor run: forks bypass routing". Cost: a small handler + tests. **Requires a live check first**: if built-in commands never reach `UserPromptSubmit`, this option does nothing, and must not be described as protection.
 4. **Detect after the fact.** At `ticket done` in strict Claude runs, compare the commit's changed files with the ticket zone and require that the routed agent's attestation lines are newer than the ticket's `start`. Catches stale evidence, but cannot prove who wrote the code. Cost: medium.
 
 ## Recommendation
@@ -45,7 +45,7 @@ So the gap is an **owner action**, not an orchestrator escape. Its real risk: th
 
 - `/subtask say hello` and `/fork say hello` each fired one `UserPromptSubmit` and **no** `UserPromptExpansion`. The hook's `prompt` was `say hello`, with the command already stripped (for `/fork`, after a prepended `<system-reminder>` block). A hook cannot tell a fork request from a normal message, so option 3 cannot work.
 - Both commands start a new session (new session id). That session inherits the project hooks, so the `PreToolUse` guard still applies to Agent calls made inside the fork; the fork's own edits on the main model are not covered.
-- `Agent` with `subagent_type: "fork"` was denied by the guard: `Autopilot guard: Only explicitly configured Autopilot agents are allowed`. Because the guard fires first, the run does not show whether `Agent(fork)` in `permissions.deny` blocks it on its own.
+- `Agent` with `subagent_type: "fork"` was denied by the guard: `Shopfloor guard: Only explicitly configured Shopfloor agents are allowed`. Because the guard fires first, the run does not show whether `Agent(fork)` in `permissions.deny` blocks it on its own.
 
 ## Owner decision
 

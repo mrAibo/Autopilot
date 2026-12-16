@@ -1,6 +1,6 @@
 ---
-name: autopilot
-description: Builds an app, site, bot, or feature end-to-end from a dictated idea — requirements, briefing, spec, tickets, subagents, review, acceptance — with a live dashboard, for users who expect a finished result without reviewing specs or code. Starts only on /autopilot; a bare /autopilot resumes an interrupted run; /autopilot audit writes a read-only findings report for an existing project.
+name: shopfloor
+description: Builds an app, site, bot, or feature end-to-end from a dictated idea — requirements, briefing, spec, tickets, subagents, review, acceptance — with a live dashboard, for users who expect a finished result without reviewing specs or code. Starts only on /shopfloor; a bare /shopfloor resumes an interrupted run; /shopfloor audit writes a read-only findings report for an existing project.
 disable-model-invocation: true
 argument-hint: "[full|semi|interview|manual] [strict|deep] что нужно построить или путь к brief.md | audit[: фокус]"
 allowed-tools: Bash(python .autopilot/ap.py *) Bash(python3 .autopilot/ap.py *) Bash(py -3 .autopilot/ap.py *) Bash(python .autopilot/controller.py *) Bash(python3 .autopilot/controller.py *) Bash(py -3 .autopilot/controller.py *)
@@ -8,9 +8,9 @@ metadata:
   version: "2.8.0"
 ---
 
-# Autopilot
+# Shopfloor
 
-Autopilot flies a dictated idea from words to a working project **in one dialogue**, without making the user approve each stage. Every rule it needs lives in `phases/` and `prompts/`; no other skill has to be installed.
+Shopfloor builds a dictated idea from words to a working project **in one dialogue**, without making the user approve each stage. Every rule it needs lives in `phases/` and `prompts/`; no other skill has to be installed.
 
 **The order is the product.** Code is written in the second-to-last phase. Everything before it decides *what* to build; everything after it proves the right thing got built.
 
@@ -18,19 +18,19 @@ Autopilot flies a dictated idea from words to a working project **in one dialogu
 
 **Invocation on existing code and recovery:** always inspect the
 current project directory and `.autopilot/state.js` **before any `init`**.
-An already existing repository without Autopilot state is a normal
+An already existing repository without Shopfloor state is a normal
 new run *on existing code* (preserve files, architecture and dirty Git
 changes). An unfinished `state.js` means **resume** the saved flight;
-bare `/autopilot` in a new agent session invokes
+bare `/shopfloor` in a new agent session invokes
 [`phases/0-resume.md`](phases/0-resume.md). Check existing active
 writers, saved requirements, verified commits, interrupted ticket
 worktrees and tests before dispatch. Never invent recovered agent work.
 A finished run is a new feature or an explicitly requested `reopen`.
 See `phases/0-preflight.md` and the three language READMEs.
 
-**Audit is not a build.** When the first word after `/autopilot` is `audit` in any language («аудит», «Audit»), optionally with a focus after it, read [`phases/audit.md`](phases/audit.md) **instead of every phase below**: read-only, no `init`, no run, one report in `.autopilot/audits/`. A path to an audit report (`/autopilot .autopilot/audits/<file>.md`) is an ordinary build whose brief is the ticked findings (`phases/1-manifest.md`).
+**Audit is not a build.** When the first word after `/shopfloor` is `audit` in any language («аудит», «Audit»), optionally with a focus after it, read [`phases/audit.md`](phases/audit.md) **instead of every phase below**: read-only, no `init`, no run, one report in `.autopilot/audits/`. A path to an audit report (`/shopfloor .autopilot/audits/<file>.md`) is an ordinary build whose brief is the ticked findings (`phases/1-manifest.md`).
 
-**Product scope:** keep the original brief → manifest → briefing → spec → plan → build → review → acceptance experience intact. The development-only offline subprocess and Responses API toy pilots are **not phases or prerequisites** of `/autopilot`; do not install, launch, or request extra API credentials for them during the normal workflow. Optional host controllers and GUI-to-CLI fallbacks must not replace a verified native host workflow. Where the GUI cannot prove named-child model/Effort, a new run may explicitly select **`--sequential-host`**: one host-operated task at a time, Git-isolated with mandatory baseline-tracked host tests, **no claimed child/model enforcement**. Read [sequential host safety contract](../../docs/autopilot/sequential-host.md) before choosing it. The paid CLI bridge remains disabled. See [product scope and labs](../../docs/autopilot/scope-and-labs.md).
+**Product scope:** keep the original brief → manifest → briefing → spec → plan → build → review → acceptance experience intact. The development-only offline subprocess and Responses API toy pilots are **not phases or prerequisites** of `/shopfloor`; do not install, launch, or request extra API credentials for them during the normal workflow. Optional host controllers and GUI-to-CLI fallbacks must not replace a verified native host workflow. Where the GUI cannot prove named-child model/Effort, a new run may explicitly select **`--sequential-host`**: one host-operated task at a time, Git-isolated with mandatory baseline-tracked host tests, **no claimed child/model enforcement**. Read [sequential host safety contract](../../docs/autopilot/sequential-host.md) before choosing it. The paid CLI bridge remains disabled. See [product scope and labs](../../docs/autopilot/scope-and-labs.md).
 
 ## Reading this skill
 
@@ -47,7 +47,7 @@ This file is the orchestrator: order, gates, the rules that never lose. Each pha
 | 6 Review | `phases/6-review.md` — at the first point review, and for the whole-branch review | reviewed code |
 | 8 Final | `phases/8-final.md`, and `phases/9-memory.md` before spawning | blind acceptance, memory, progress file, report |
 | — | `phases/0-resume.md` — instead of preflight, when resuming | |
-| — | `phases/audit.md` — instead of all phases, on `/autopilot audit` | `.autopilot/audits/<YYYY-MM-DD>-audit.md`, nothing else |
+| — | `phases/audit.md` — instead of all phases, on `/shopfloor audit` | `.autopilot/audits/<YYYY-MM-DD>-audit.md`, nothing else |
 | — | `phases/4-plan-strict.md` — in a strict Claude Code run (agents registered, new chat), or on a host that cannot `--apply` |  |
 | — | `phases/4-plan-opus.md` — only when `ap.py opus propose` lists candidates |  |
 | — | `phases/5-strict.md` — strict routing, `--isolated-tickets`, the host controller |  |
@@ -143,7 +143,7 @@ docs/architecture.md, docs/adr/        at T2+: how it is built, and why
 CONTEXT.md                             at T2+: the project's words — or the user's own, only added to
 ```
 
-`.autopilot/` is committed — it is the user's record of what was promised and delivered. The memory file is the project as it stands for whoever opens it next; `docs/adr/` is why it stands that way; `CONTEXT.md` is what its words mean; `PROGRESS.md` is what is still open and what the user settled — the one file a session without Autopilot updates; `spec.md` is throwaway once the work ships.
+`.autopilot/` is committed — it is the user's record of what was promised and delivered. The memory file is the project as it stands for whoever opens it next; `docs/adr/` is why it stands that way; `CONTEXT.md` is what its words mean; `PROGRESS.md` is what is still open and what the user settled — the one file a session without Shopfloor updates; `spec.md` is throwaway once the work ships.
 
 ## Model routing (2.3 development)
 
@@ -165,6 +165,6 @@ Numbers in this skill — tiers, question counts, wave widths — are **calibrat
 
 ## When to use it
 
-The user dictates what to build and expects the finished thing; they will not read specs or review code. «Собери под ключ», "just build it". Wanting the idea taken apart question by question and the build done without them is still Autopilot — `interview`; wanting to approve the spec and the tickets is `manual`.
+The user dictates what to build and expects the finished thing; they will not read specs or review code. «Собери под ключ», "just build it". Wanting the idea taken apart question by question and the build done without them is still Shopfloor — `interview`; wanting to approve the spec and the tickets is `manual`.
 
 **Not:** co-writing code line by line with the user; a small single-file change (just do it); an idea bigger than one project whose destination is unclear (settle that first).

@@ -1,6 +1,6 @@
 # Audit — read-only findings report
 
-`/autopilot audit`, optionally with a focus: `/autopilot audit: security and performance`, «аудит», «Audit: Sicherheit». It replaces every other phase: no manifest, no spec, no tickets, no dashboard. The product is one verified report the owner can turn into a build later.
+`/shopfloor audit`, optionally with a focus: `/shopfloor audit: security and performance`, «аудит», «Audit: Sicherheit». It replaces every other phase: no manifest, no spec, no tickets, no dashboard. The product is one verified report the owner can turn into a build later.
 
 ## The read-only contract
 
@@ -14,7 +14,7 @@ Binding on you and on every subagent; it beats any finding that «would take two
 
 ## 1. Before anything
 
-Read `.autopilot/state.js` if it exists. `finishedAt` is `null`, or the file is unreadable → **an unfinished run is here: do not start.** One line: «Здесь незаконченная сборка Autopilot — аудит её не трогает. Напиши `/autopilot`, чтобы продолжить её, или закончи её сначала.» A finished run or no `state.js` → go on.
+Read `.autopilot/state.js` if it exists. `finishedAt` is `null`, or the file is unreadable → **an unfinished run is here: do not start.** One line: «Здесь незаконченная сборка Autopilot — аудит её не трогает. Напиши `/shopfloor`, чтобы продолжить её, или закончи её сначала.» A finished run or no `state.js` → go on.
 
 Record `git status --porcelain` (in a repository) — §6 compares against it.
 
@@ -55,7 +55,7 @@ Write `.autopilot/audits/<YYYY-MM-DD>-audit.md` from the verifier's return, in t
 
 > Только чтение: в проекте ничего не менялось. Фокус: <фокус | весь проект>.
 > Разведчиков: <N> (<линзы>), находок: <M>, подтверждено проверяющим: <K>. Тесты: <результат | не запускались — почему>.
-> Чтобы починить: отметь `[x]` то, что чинить, и напиши `/autopilot .autopilot/audits/<файл>`. Неотмеченное в сборку не попадёт.
+> Чтобы починить: отметь `[x]` то, что чинить, и напиши `/shopfloor .autopilot/audits/<файл>`. Неотмеченное в сборку не попадёт.
 
 ## Сводка
 
@@ -89,6 +89,6 @@ A priority with nothing in it says «нет». **Critical** — data loss, a sec
 
 Then one short message: the counts per priority, the top one or two findings in a line each, the report path, and the bridge:
 
-«Отметь `[x]` находки, которые чинить, и напиши `/autopilot .autopilot/audits/<файл>` — сборка возьмёт в работу только отмеченное. Для экономии: план на сильной модели, сборка — в новом чате на Sonnet (обычные два прохода).»
+«Отметь `[x]` находки, которые чинить, и напиши `/shopfloor .autopilot/audits/<файл>` — сборка возьмёт в работу только отмеченное. Для экономии: план на сильной модели, сборка — в новом чате на Sonnet (обычные два прохода).»
 
 The report is not committed — it is the owner's to tick; the build's plan commit carries it.

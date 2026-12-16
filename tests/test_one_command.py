@@ -16,7 +16,7 @@ import unittest
 from test_ap import MANIFEST, read, ticket
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.join(os.path.dirname(HERE), "skills", "autopilot")
+SKILL = os.path.join(os.path.dirname(HERE), "skills", "shopfloor")
 TOOLS = os.environ.get("AP_TEST_TOOLS") or os.path.join(SKILL, "tools")   # AP_TEST_TOOLS — для красной проверки на старом коде
 PY = '"%s"' % sys.executable
 NL = chr(10)

@@ -1,4 +1,4 @@
-"""Журнал прогона: skills/autopilot/tools/run_log.py (метаданные, без исключений, ротация, сводка)."""
+"""Журнал прогона: skills/shopfloor/tools/run_log.py (метаданные, без исключений, ротация, сводка)."""
 import json
 import os
 import pathlib
@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "skills", "autopilot", "tools"))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "skills", "shopfloor", "tools"))
 import run_log  # noqa: E402
 
 

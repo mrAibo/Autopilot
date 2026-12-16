@@ -22,7 +22,7 @@ class DocumentationLocalesTests(unittest.TestCase):
     def test_quick_start_and_cheaper_paragraph_open_every_readme(self):
         for name in LOCALES:
             head = "\n".join((ROOT / name).read_text(encoding="utf-8").splitlines()[:40])
-            for needle in ("npx skills add", "/autopilot", "Sonnet", "MCP"):
+            for needle in ("npx skills add", "/shopfloor", "Sonnet", "MCP"):
                 self.assertIn(needle, head, (name, needle))
 
     def test_old_documents_live_in_history(self):
@@ -43,7 +43,7 @@ class DocumentationLocalesTests(unittest.TestCase):
                         self.assertIn(sibling, page)
 
     def test_existing_project_and_interrupted_run_steps_are_translated(self):
-        required = ("/autopilot", "brief.md", ".autopilot/state.js",
+        required = ("/shopfloor", "brief.md", ".autopilot/state.js",
                     "AGENTS.md", "CLAUDE.md", "PROGRESS.md",
                     "git status", "ap.py commits", "init",
                     "0-resume.md", "reopen")
@@ -79,9 +79,9 @@ class DocumentationLocalesTests(unittest.TestCase):
                 self.assertTrue((ROOT / path).is_file(), "Broken local link: " + path)
 
     def test_agent_recovers_by_saved_state_not_chat_or_reset(self):
-        resume = (ROOT / "skills/autopilot/phases/0-resume.md").read_text(
+        resume = (ROOT / "skills/shopfloor/phases/0-resume.md").read_text(
             encoding="utf-8")
-        skill = (ROOT / "skills/autopilot/SKILL.md").read_text(
+        skill = (ROOT / "skills/shopfloor/SKILL.md").read_text(
             encoding="utf-8")
         for word in (".autopilot/state.js", "commits", "git status",
                      "no other active writer", "Do not", "reopen",
@@ -92,7 +92,7 @@ class DocumentationLocalesTests(unittest.TestCase):
         self.assertIn("<YYYY-MM-DD>-brief.md", skill)
 
     def test_230_scoped_codex_release_and_claude_limits(self):
-        skill = (ROOT / "skills/autopilot/SKILL.md").read_text(encoding="utf-8")
+        skill = (ROOT / "skills/shopfloor/SKILL.md").read_text(encoding="utf-8")
         claude = (ROOT / "docs/autopilot/claude-code.md").read_text(encoding="utf-8")
         self.assertIn('version: "2.8.0"', skill)
         for name in LOCALES:
@@ -131,11 +131,11 @@ class DocumentationLocalesTests(unittest.TestCase):
                               (ROOT / name).read_text(encoding="utf-8"))
 
     def test_automatic_model_and_effort_plan_docs_are_explicit(self):
-        phase = (ROOT / "skills/autopilot/phases/4-plan.md").read_text(
+        phase = (ROOT / "skills/shopfloor/phases/4-plan.md").read_text(
             encoding="utf-8")
         guide = (ROOT / "docs/autopilot/model-routing.md").read_text(
             encoding="utf-8")
-        dashboard = (ROOT / "skills/autopilot/phases/dashboard-template.html").read_text(
+        dashboard = (ROOT / "skills/shopfloor/phases/dashboard-template.html").read_text(
             encoding="utf-8")
         for text in (phase, guide):
             self.assertIn("plan-models", text)
@@ -161,11 +161,11 @@ class DocumentationLocalesTests(unittest.TestCase):
         for name in LOCALES:
             self.assertIn("docs/autopilot/sequential-host.md",
                           (ROOT / name).read_text(encoding="utf-8"))
-        phase = "".join((ROOT / "skills/autopilot/phases" / n).read_text(
+        phase = "".join((ROOT / "skills/shopfloor/phases" / n).read_text(
             encoding="utf-8") for n in ("5-subagents.md", "5-host-codex.md"))
         self.assertIn("unconditionally", phase)
         self.assertNotRegex(phase, r"(?m)^\\?`?python .autopilot/gui_bridge.py.*--execute")
-        dashboard = (ROOT / "skills/autopilot/phases/dashboard-template.html").read_text(
+        dashboard = (ROOT / "skills/shopfloor/phases/dashboard-template.html").read_text(
             encoding="utf-8")
         self.assertIn("sequential-host-notice", dashboard)
         self.assertIn("no child agent is created", dashboard)
@@ -187,14 +187,14 @@ class DocumentationLocalesTests(unittest.TestCase):
         self.assertNotRegex(guide, r"(?m)^py -3\.13 .*--execute")
 
     def test_phase5_routes_to_host_files(self):
-        shared = (ROOT / "skills/autopilot/phases/5-subagents.md").read_text(encoding="utf-8")
+        shared = (ROOT / "skills/shopfloor/phases/5-subagents.md").read_text(encoding="utf-8")
         self.assertIn("Then read `5-host-claude.md` if running in Claude Code, "
                       "`5-host-codex.md` if in Codex.", shared)
         for name in ("5-host-claude.md", "5-host-codex.md"):
-            self.assertTrue((ROOT / "skills/autopilot/phases" / name).is_file(), name)
+            self.assertTrue((ROOT / "skills/shopfloor/phases" / name).is_file(), name)
 
     def test_run_log_is_installed_documented_and_listed_in_the_event_table(self):
-        instruments = (ROOT / "skills/autopilot/phases/0-instruments.md").read_text(encoding="utf-8")
+        instruments = (ROOT / "skills/shopfloor/phases/0-instruments.md").read_text(encoding="utf-8")
         self.assertIn('tools/ap.py" bootstrap', instruments)         # run_log.py и остальные .py копирует bootstrap
         self.assertIn("report-run", instruments)
         doc = (ROOT / "docs/autopilot/run-log.md").read_text(encoding="utf-8")
@@ -203,15 +203,15 @@ class DocumentationLocalesTests(unittest.TestCase):
             self.assertIn(needle, doc)
 
     def test_phase5_claude_host_rules(self):
-        text = (ROOT / "skills/autopilot/phases/5-host-claude.md").read_text(encoding="utf-8")
+        text = (ROOT / "skills/shopfloor/phases/5-host-claude.md").read_text(encoding="utf-8")
         for needle in ("claude_agent_guard.py", "claude_attest.py", "/subtask"):
             self.assertIn(needle, text)
 
     def test_plan_then_new_chat_handoff(self):
-        phases = ROOT / "skills/autopilot/phases"
+        phases = ROOT / "skills/shopfloor/phases"
         plan = (phases / "4-plan.md").read_text(encoding="utf-8")
         self.assertIn("fresh chat", plan)
-        self.assertIn("/autopilot", plan)
+        self.assertIn("/shopfloor", plan)
         self.assertIn("never a new stop", plan)
         resume = (phases / "0-resume.md").read_text(encoding="utf-8")
         self.assertIn("Plan approved, build not started", resume)
@@ -223,13 +223,13 @@ class DocumentationLocalesTests(unittest.TestCase):
 
     def test_strict_claude_registers_agents_then_requires_new_chat(self):
         # T16: agents created mid-session are "Agent type not found" in Claude Code.
-        phases = ROOT / "skills/autopilot/phases"
+        phases = ROOT / "skills/shopfloor/phases"
         plan = (phases / "4-plan-strict.md").read_text(encoding="utf-8")
         section = plan.split("## Strict Claude Code run", 1)[1].split("\n## ", 1)[0]
         for needle in ("plan-models --provider anthropic", "--apply",
                        "claude_agent_guard.py --install-hook", "claude_attest.py --install-hook",
                        "roleAgents", "ask stop", "required", "new session",
-                       "/autopilot", "general-purpose", "full"):
+                       "/shopfloor", "general-purpose", "full"):
             self.assertIn(needle, section)
         resume = (phases / "0-resume.md").read_text(encoding="utf-8")
         for needle in ("Strict Claude Code run", "roleAgents", "Agent type not found",
@@ -243,7 +243,7 @@ class DocumentationLocalesTests(unittest.TestCase):
         guide = (ROOT / "docs/autopilot/claude-code.md").read_text(encoding="utf-8")
         self.assertIn("session start", guide)
         for name in LOCALES:
-            self.assertIn("/autopilot", (ROOT / name).read_text(encoding="utf-8"))
+            self.assertIn("/shopfloor", (ROOT / name).read_text(encoding="utf-8"))
         self.assertIn("required", (ROOT / "README.md").read_text(encoding="utf-8"))
 
 

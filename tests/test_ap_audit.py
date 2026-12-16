@@ -513,7 +513,7 @@ class ClassReport(unittest.TestCase):
         spend = h.state()["spend"]
         self.assertTrue({"byRole", "byModel", "byTicket"} <= set(spend))
         self.assertEqual(spend["byRole"]["executor"]["tokens"], 10)
-        with open(os.path.join(REPO, "skills", "autopilot", "phases", "8-final.md"), encoding="utf-8") as f:
+        with open(os.path.join(REPO, "skills", "shopfloor", "phases", "8-final.md"), encoding="utf-8") as f:
             text = f.read()
         self.assertRegex(text, r"\| Расход и время \| `state\.js` → `spend`")
 
@@ -547,7 +547,7 @@ class ClassReport(unittest.TestCase):
 
 class Gitignore(unittest.TestCase):
     def test_state_lock_is_ignored_in_any_directory(self):
-        r = subprocess.run(["git", "-C", REPO, "check-ignore", "-q", "skills/autopilot/tools/state.lock"])
+        r = subprocess.run(["git", "-C", REPO, "check-ignore", "-q", "skills/shopfloor/tools/state.lock"])
         self.assertEqual(r.returncode, 0)
 
 

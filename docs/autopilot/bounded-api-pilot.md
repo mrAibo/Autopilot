@@ -40,10 +40,10 @@ Codex CLI access **does not supply a separate OpenAI API key**.
 
 ## Mandatory environment and approval
 
-The module lives in `skills/autopilot/tools/bounded_api_pilot.py`, not
+The module lives in `skills/shopfloor/tools/bounded_api_pilot.py`, not
 copied automatically to arbitrary projects by Phase 0. Run only on a
 disposable Git project **under the OS temporary directory**, initialized
-with the normal strict/isolated Autopilot lifecycle. Exactly one ticket
+with the normal strict/isolated Shopfloor lifecycle. Exactly one ticket
 must be started and routed, with provider OpenAI, model `gpt-6-luna`,
 effort `low` and zone `src/core/`. It must have the exact unmodified
 toy `src/core/calc.py` and tracked `test_core.py`, plus a special
@@ -55,7 +55,7 @@ Use a separate OpenAI API credential in the *process environment*
 a PR or a Git-tracked file. The first read-only command uses no tokens:
 
 ```powershell
-py -3 skills/autopilot/tools/bounded_api_pilot.py --root TEMP_FIXTURE --ticket 01
+py -3 skills/shopfloor/tools/bounded_api_pilot.py --root TEMP_FIXTURE --ticket 01
 ```
 
 Only when the environment and **specific synthetic task** are approved,
@@ -67,7 +67,7 @@ for that ticket. The receipt omits credentials and transcript.
 
 Once the API confirms a completed single text response with the requested
 model, matching response ID, **complete usage counters and exact expected
-toy source**, the host first writes token usage to the Autopilot ledger.
+toy source**, the host first writes token usage to the Shopfloor ledger.
 Only then does it put the allowed toy edit into the ticket worktree.
 The result is `ready-for-host-verification`, **not acceptance**. Use
 the existing independently trusted baseline Python unit test path and

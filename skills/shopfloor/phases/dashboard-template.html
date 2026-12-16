@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>autopilot</title>
+<title>shopfloor</title>
 <style>
   /* Цвет здесь — сигнал, а не украшение: у каждого состояния сборки свой.
      Синий — идёт работа, оранжевый — ждём человека или таск пишется,
@@ -1254,7 +1254,7 @@
 <!-- Плашка о потере связи живёт вне #app: render() переписывает #app целиком. -->
 <div class="lost" hidden><div id="link" role="status" hidden></div></div>
 <div class="wrap" id="app"></div>
-<!-- Знак логотипа (assets/autopilot-logo-light.svg): символ вне #app, чтобы render() и bootFail его не стирали. -->
+<!-- Знак логотипа (assets/shopfloor-logo-light.svg): символ вне #app, чтобы render() и bootFail его не стирали. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="ap-mark" viewBox="8 8 112 112">
   <linearGradient id="ap-mark-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
@@ -2505,7 +2505,7 @@ function render(lang){
       + (oa.quotes || []).map(x => '«' + esc(x.quote) + '»').join(' ') + ` (${L.vw.opusNote})</p>` : '';
   const routeNotes = opusNote + (S.sequentialHost ? '<p class="muted" id="sequential-host-notice">' +
       (langRu ? 'Последовательный режим: один таск за раз, тесты проверяет хост. Модель и Effort текущей GUI-сессии не подтверждены Autopilot; субагент не создаётся.' :
-      'Sequential host mode: one ticket at a time, tests verified by the host. The current GUI model and Effort are NOT attested by Autopilot; no child agent is created.') +
+      'Sequential host mode: one ticket at a time, tests verified by the host. The current GUI model and Effort are NOT attested by Shopfloor; no child agent is created.') +
       '</p>' : '')
     + (blockedProposals.length ? '<p id="model-routing-blocked-notice" class="resource-reason stale" role="status">' +
       (langRu ? 'БЛОКИРОВКА: ' : 'BLOCKED: ') + blockedProposals.length +
@@ -2545,8 +2545,8 @@ function render(lang){
       + '</h3><span>' + isolated.length + '</span></div><div class="resource-list">'
       + isolationRows + '</div><div class="resource-footer">'
       + (langRu
-        ? 'Статусы отражают журнал Autopilot, не проверяют фактическую работу внешнего агента. Для диагностики используйте worktree status.'
-        : 'Statuses reflect the Autopilot ledger, not an independent check of external agent execution. Use worktree status to inspect checkout health.')
+        ? 'Статусы отражают журнал Shopfloor, не проверяют фактическую работу внешнего агента. Для диагностики используйте worktree status.'
+        : 'Statuses reflect the Shopfloor ledger, not an independent check of external agent execution. Use worktree status to inspect checkout health.')
       + '</div></section>' : '';
 
   // ——— блоки для тем (данные посчитаны выше; здесь только упаковка) ———
@@ -3026,7 +3026,7 @@ function render(lang){
         <div><strong>${activeWorkers.length}</strong><small>${langRu ? 'Работают' : 'Active'}</small></div>
         <div><strong>${okGates}/4</strong><small>${langRu ? 'Проверки' : 'Gates passed'}</small></div>
       </div></div>
-    <div class="rail-foot">AUTOPILOT ENGINE${skillVer ? ' / ' + esc(skillVer) : ''}</div>
+    <div class="rail-foot">SHOPFLOOR${skillVer ? ' / ' + esc(skillVer) : ''}</div>
   </aside>`;
   app.innerHTML = `
   <a class="skip-link" data-focus-key="skip" href="#content">${langRu ? 'Перейти к содержимому' : 'Skip to main content'}</a>
@@ -3082,7 +3082,7 @@ function render(lang){
   // Вкладка подписана проектом: когда репозиторий дорабатывают второй раз, это
   // единственное место, где видно, что на экране прошлый прогон. Пока сборка ждёт
   // человека, вкладка говорит об этом — её видно, даже когда дашборд в фоне.
-  document.title = (waiting ? L.tabWait + ' — ' : '') + (S.title ? `${S.title} — autopilot` : 'autopilot');
+  document.title = (waiting ? L.tabWait + ' — ' : '') + (S.title ? `${S.title} — shopfloor` : 'shopfloor');
   setFavicon(!!waiting);
   notifyAsk(S, waiting, L);
 

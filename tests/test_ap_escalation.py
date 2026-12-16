@@ -15,7 +15,7 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.join(os.path.dirname(HERE), "skills", "autopilot")
+SKILL = os.path.join(os.path.dirname(HERE), "skills", "shopfloor")
 TOOLS = os.path.join(SKILL, "tools")
 AGENT_FILE = ".claude/agents/autopilot-executor-repair.md"
 TICKET = ("# 01 — Переименование\n\n**Требования:** R01\n**Зависит от:** —\n**Зона:** `src/a.py`\n"

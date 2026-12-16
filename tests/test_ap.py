@@ -1,4 +1,4 @@
-"""Тесты skills/autopilot/tools/ap.py — учёта прогона Autopilot.
+"""Тесты skills/shopfloor/tools/ap.py — учёта прогона Autopilot.
 
 Запуск из корня репозитория:  python3 -m unittest discover -s tests
 Каждый тест поднимает временный git-репозиторий с .autopilot/ и зовёт ap.py
@@ -18,7 +18,7 @@ import unittest
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.join(os.path.dirname(HERE), "skills", "autopilot")
+SKILL = os.path.join(os.path.dirname(HERE), "skills", "shopfloor")
 AP = os.path.join(SKILL, "tools", "ap.py")
 ROUTER = os.path.join(SKILL, "tools", "model_router.py")
 PROFILES = os.path.join(SKILL, "tools", "agent_profiles.py")

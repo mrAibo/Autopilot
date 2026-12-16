@@ -5,7 +5,7 @@ import subprocess
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TEMPLATE = ROOT / "skills/autopilot/phases/dashboard-template.html"
+TEMPLATE = ROOT / "skills/shopfloor/phases/dashboard-template.html"
 DOC = ROOT / "docs/autopilot/dashboard-views.md"
 README = ROOT / "mockups/dashboard-2026/README.md"
 
@@ -46,7 +46,7 @@ class DashboardDocs(unittest.TestCase):
     def test_readme_says_live_data_only_in_template(self):
         text = README.read_text(encoding="utf-8")
         self.assertIn("live", text.lower())
-        self.assertIn("skills/autopilot/phases/dashboard-template.html", text)
+        self.assertIn("skills/shopfloor/phases/dashboard-template.html", text)
 
     def test_only_thumbs_tracked_in_shots(self):
         out = subprocess.run(["git", "ls-files", "mockups/dashboard-2026/shots"],

@@ -9,8 +9,8 @@ import unittest
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "skills/autopilot/phases/dashboard-template.html"
-LOGO = ROOT / "assets/autopilot-logo-light.svg"
+TEMPLATE = ROOT / "skills/shopfloor/phases/dashboard-template.html"
+LOGO = ROOT / "assets/shopfloor-logo-light.svg"
 # The design ids come from the registry in the template itself, in its order.
 _TPL = TEMPLATE.read_text(encoding="utf-8").replace("\r\n", "\n")
 DESIGN_IDS = re.findall(r"\{id:'(\w+)', no:", re.search(r"const DESIGNS = \[(.*?)\n\];", _TPL, re.S).group(1))

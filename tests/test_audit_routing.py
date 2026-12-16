@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "autopilot" / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "shopfloor" / "tools"))
 import agent_profiles  # noqa: E402
 import model_router as router  # noqa: E402
 
@@ -29,8 +29,8 @@ class RiskByZoneTests(unittest.TestCase):
         self.assertEqual(router.assess_ticket(text)["risk"], 0)
 
     def test_sensitive_zone_is_max_risk_even_without_words(self):
-        for zone in ("skills/autopilot/tools/gate_sign.py", "skills/autopilot/tools/claude_agent_guard.py",
-                     "skills/autopilot/tools/model_router.py", "skills/autopilot/tools/state_io.py",
+        for zone in ("skills/shopfloor/tools/gate_sign.py", "skills/shopfloor/tools/claude_agent_guard.py",
+                     "skills/shopfloor/tools/model_router.py", "skills/shopfloor/tools/state_io.py",
                      "src/auth/login.py", "src/payments/charge.py", "db/migrations/001.sql"):
             with self.subTest(zone=zone):
                 self.assertEqual(router.assess_ticket(ticket([zone], "Переименовать функцию."))["risk"], 10)
@@ -60,7 +60,7 @@ class TicketClassTests(unittest.TestCase):
         self.assertEqual(router.assess_scores(scores)[1], "strong")
 
     def test_class_never_lowers_zone_risk(self):
-        scores = router.assess_ticket(ticket(["skills/autopilot/tools/gate_sign.py"], "Правка.", "механический"))
+        scores = router.assess_ticket(ticket(["skills/shopfloor/tools/gate_sign.py"], "Правка.", "механический"))
         self.assertEqual(scores["risk"], 10)
         self.assertEqual(router.assess_scores(scores)[1], "strong")
 

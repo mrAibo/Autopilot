@@ -1,7 +1,7 @@
 # Codex GUI to approved pinned CLI worker bridge (2.3.0-dev)
 
 When a graphical Codex session cannot select a named subagent, it can still
-operate the **same** Autopilot ticket ledger through the local terminal.
+operate the **same** Shopfloor ticket ledger through the local terminal.
 This is a GUI-originated workflow invoking a **separate native Codex CLI
 process**, not an in-session child agent. Claude Code hosts with file and
 terminal access may also use the bridge; actual Claude Code host operation
@@ -79,7 +79,7 @@ ticket, model, effort, prompt fingerprint, approval envelope, and status
 
 After the run, the bridge atomically updates it with executor status, optional
 source commit and reported JSONL counters. The existing dispatcher records
-usage in Autopilot's ledger keyed by native thread ID. Receipt contains no
+usage in Shopfloor's ledger keyed by native thread ID. Receipt contains no
 ticket brief, source, full prompt or model transcript; it is ignored by Git.
 
 If the process crashes before/during/after inference, a receipt remains.
@@ -95,7 +95,7 @@ model turn or source commit alone is NOT task acceptance.
 
 ## Actual OS-process offline integration test
 
-Two integration tests initialize a real strict-isolated temporary Autopilot
+Two integration tests initialize a real strict-isolated temporary Shopfloor
 project, route GPT-6 Luna / Low to a SHA-pinned profile, set a positive
 recorded token threshold, and prepare/start a real Git worktree.
 

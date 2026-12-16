@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
-                        "skills" / "autopilot" / "tools"))
+                        "skills" / "shopfloor" / "tools"))
 import bounded_api_pilot as pilot
 import test_gui_bridge_e2e
 

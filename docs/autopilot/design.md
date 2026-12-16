@@ -1,4 +1,4 @@
-# Why Autopilot is built this way
+# Why Shopfloor is built this way
 
 A page for people who edit the skill. The agent never reads it: the instructions keep the rule and, where the rule is not obvious, one line of "why". Everything below is the reasoning and the measurements we paid for.
 
@@ -12,7 +12,7 @@ A page for people who edit the skill. The agent never reads it: the instructions
 
 **`interfaces.md` is filled from the spec before the first task.** Otherwise module boundaries are decided by task 01, which saw an eighth of the job, and the rest either obey or quietly build a second version.
 
-**Launch only via `/autopilot` (`disable-model-invocation`).** The skill runs `git init`, writes code and commits. The description matched phrases that were too broad, and a globally installed skill could start in someone else's project without a command. The cost: the user has to know the command, and the README shows it.
+**Launch only via `/shopfloor` (`disable-model-invocation`).** The skill runs `git init`, writes code and commits. The description matched phrases that were too broad, and a globally installed skill could start in someone else's project without a command. The cost: the user has to know the command, and the README shows it.
 
 **A wide change is three steps, not a vertical slice.** Editing a shared thing used by several zones breaks every zone but its own: the task never goes green. "New next to old → migrate zone by zone → delete the old" keeps every step green. The path came from Pocock's `to-tickets` and got lost in the port.
 

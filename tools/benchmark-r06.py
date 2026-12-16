@@ -18,9 +18,9 @@ import tempfile
 import time
 
 BASELINE = "25b5fbada50742f1b6a900a5a92800759e5c74d4"
-FILES = ("skills/autopilot/tools/ap.py",
-         "skills/autopilot/phases/dashboard-template.html",
-         "skills/autopilot/SKILL.md")
+FILES = ("skills/shopfloor/tools/ap.py",
+         "skills/shopfloor/phases/dashboard-template.html",
+         "skills/shopfloor/SKILL.md")
 MANIFEST = """# Манифест требований
 
 | ID | Из брифа (дословно) | Статус | Основание | Где |
@@ -61,7 +61,7 @@ def snapshot(repo, revision, dest):
         files[f] = out.stdout
     skill = dest / "skill"
     for f, body in files.items():
-        sub = f.removeprefix("skills/autopilot/")
+        sub = f.removeprefix("skills/shopfloor/")
         path = skill / sub
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(body)
@@ -178,7 +178,7 @@ def run_fixture(skill, scenario):
 
 
 def prompt_proxy(repo):
-    path = repo / "skills" / "autopilot" / "tools" / "codex_dispatch.py"
+    path = repo / "skills" / "shopfloor" / "tools" / "codex_dispatch.py"
     # Avoid importing optional dispatch modules, provider tools or model clients.
     # Read-only byte measurement from the shipped static optimization rules.
     src = path.read_text(encoding="utf-8")

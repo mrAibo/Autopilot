@@ -81,7 +81,7 @@ Chrome и Edge открывают локальные iframe по `file://` (пр
 
 ## Куда это встраивать
 
-Это галерея-эталон с вшитым снимком данных, а не боевая страница. Боевой шаблон `skills/autopilot/phases/dashboard-template.html` — единственное место, где данные живые (live: из `window.STATE`); шесть дизайнов выбираются там в шапке (реестр `DESIGNS`, см. `docs/autopilot/dashboard-views.md`). В git из `shots/` лежат только `thumb-0*.png`.
+Это галерея-эталон с вшитым снимком данных, а не боевая страница. Боевой шаблон `skills/shopfloor/phases/dashboard-template.html` — единственное место, где данные живые (live: из `window.STATE`); шесть дизайнов выбираются там в шапке (реестр `DESIGNS`, см. `docs/autopilot/dashboard-views.md`). В git из `shots/` лежат только `thumb-0*.png`.
 
 
 

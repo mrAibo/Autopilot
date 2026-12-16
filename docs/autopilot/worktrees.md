@@ -1,6 +1,6 @@
-# Git worktree isolation (Autopilot 2.3 development)
+# Git worktree isolation (Shopfloor 2.3 development)
 
-`skills/autopilot/tools/worktrees.py` provides **opt-in** isolated Git checkouts per executor ticket. It never reads secrets, makes network requests or force-removes dirty files.
+`skills/shopfloor/tools/worktrees.py` provides **opt-in** isolated Git checkouts per executor ticket. It never reads secrets, makes network requests or force-removes dirty files.
 
 ## Host-verified test evidence (strict + isolated)
 
@@ -142,7 +142,7 @@ recorded-token budget and no remaining concurrency. The scheduler does **not**
 spawn or manage external model agents: the orchestrator must obey actions/cwd.
 Worktree `reset` and `reopen` refuse unreleased worktrees.
 
-## Integrated Autopilot CLI lifecycle
+## Integrated Shopfloor CLI lifecycle
 
 For a new run explicitly enable `ap.py init ... --isolated-tickets` and
 commit setup file changes such as `.gitignore` before worktree preparation.

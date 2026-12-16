@@ -10,7 +10,7 @@ import unittest
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.join(os.path.dirname(HERE), "skills", "autopilot")
+SKILL = os.path.join(os.path.dirname(HERE), "skills", "shopfloor")
 TOOLS = os.path.join(SKILL, "tools")
 sys.path.insert(0, TOOLS)
 import plan_items  # noqa: E402
@@ -395,8 +395,8 @@ class Texts(unittest.TestCase):
 
     def test_gated_files_untouched(self):
         diff = subprocess.run(["git", "diff", "HEAD", "--stat", "--",       # gate_sign.py снят: правка гонки ключа, docs/adr/0029
-                               "skills/autopilot/tools/claude_agent_guard.py",
-                               "skills/autopilot/tools/model_router.py"],
+                               "skills/shopfloor/tools/claude_agent_guard.py",
+                               "skills/shopfloor/tools/model_router.py"],
                               cwd=os.path.dirname(HERE), capture_output=True, text=True).stdout
         self.assertEqual(diff.strip(), "")
 

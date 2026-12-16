@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-AP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills", "autopilot", "tools", "ap.py")
+AP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills", "shopfloor", "tools", "ap.py")
 
 
 class DoctorGit(unittest.TestCase):

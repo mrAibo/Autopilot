@@ -9,7 +9,7 @@ import threading
 import unittest
 from unittest import mock
 
-TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills", "autopilot", "tools")
+TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills", "shopfloor", "tools")
 sys.path.insert(0, TOOLS)
 import gate_sign  # noqa: E402
 

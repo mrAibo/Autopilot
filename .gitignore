@@ -19,7 +19,7 @@ state.lock
 .claude/agents/autopilot-*.md
 .codex/agents/autopilot-*.toml
 
-# Autopilot self-run: копии инструментов, источник правды — skills/autopilot/
+# Autopilot self-run: копии инструментов, источник правды — skills/shopfloor/
 .autopilot/*.py
 .autopilot/dashboard.html
 .autopilot/index.html

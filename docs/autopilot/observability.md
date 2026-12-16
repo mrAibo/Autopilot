@@ -1,4 +1,4 @@
-# Telemetry and token threshold (Autopilot 2.3 development)
+# Telemetry and token threshold (Shopfloor 2.3 development)
 
 `ap.py` records **attributed token observations**. It does not price tokens or fabricate billing data.
 

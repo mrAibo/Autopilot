@@ -9,7 +9,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SKILL = os.path.join(ROOT, "skills", "autopilot")
+SKILL = os.path.join(ROOT, "skills", "shopfloor")
 sys.path.insert(0, os.path.join(SKILL, "tools"))
 import test_count  # noqa: E402
 
@@ -21,20 +21,20 @@ def read(*parts):
 
 class PhaseDocs(unittest.TestCase):
     def test_plan_no_longer_calls_the_planner_class_a_mere_description(self):
-        plan = read("skills", "autopilot", "phases", "4-plan.md")
+        plan = read("skills", "shopfloor", "phases", "4-plan.md")
         self.assertNotIn("только описанием", plan)
         self.assertNotIn("descriptive only", plan)
 
     def test_plan_describes_class_lines_haiku_signs_and_cold_start(self):
-        plan = read("skills", "autopilot", "phases", "4-plan.md")
+        plan = read("skills", "shopfloor", "phases", "4-plan.md")
         for needle in ("**Класс:**", "**Причина класса:**", "механический|обычный|сложный",
                        "one zone", "~150", "interfaces.md", "Cold-start threshold", "cheap_code"):
             self.assertIn(needle, plan)
 
     def test_context_pack_is_written_by_the_scout_and_read_first_by_the_executor(self):
-        self.assertIn("context-pack.md", read("skills", "autopilot", "phases", "3-spec.md"))
-        self.assertIn("context-pack.md", read("skills", "autopilot", "phases", "5-subagents.md"))
-        executor = read("skills", "autopilot", "prompts", "executor.md")
+        self.assertIn("context-pack.md", read("skills", "shopfloor", "phases", "3-spec.md"))
+        self.assertIn("context-pack.md", read("skills", "shopfloor", "phases", "5-subagents.md"))
+        executor = read("skills", "shopfloor", "prompts", "executor.md")
         self.assertRegex(executor, r"context-pack\.md[^\n]*первым")
         self.assertIn("дочитай сам", executor)
 

@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "autopilot" / "SKILL.md"
+SKILL = ROOT / "skills" / "shopfloor" / "SKILL.md"
 
 
 def doc_files():
@@ -59,7 +59,7 @@ class SkillAllowedToolsTests(unittest.TestCase):
         names = {p.relative_to(ROOT).as_posix() for p in doc_files()}
         self.assertGreaterEqual(len(names), 20)
         self.assertIn("docs/autopilot/sequential-host.md", names)
-        self.assertIn("skills/autopilot/phases/0-resume.md", names)
+        self.assertIn("skills/shopfloor/phases/0-resume.md", names)
 
     def test_worktrees_land_example_names_the_zone(self):
         text = (ROOT / "docs" / "autopilot" / "worktrees.md").read_text(encoding="utf-8")

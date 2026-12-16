@@ -91,7 +91,7 @@ host tests, Git landing and acceptance; cancellation of a delayed second
 worker with no acceptance; timeout; failure; crash between claiming a
 receipt and spawn; refusal after replay; refusal without marker or with
 wrong file zone. Neither fake worker usage nor fake provider billing
-is added to the Autopilot ledger.
+is added to the Shopfloor ledger.
 
 The host loop and the test suite may execute **trusted local Python**;
 that code could have its own side effects. This proof uses reviewed,

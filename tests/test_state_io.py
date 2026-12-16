@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skills" / "autopilot" / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skills" / "shopfloor" / "tools"))
 import state_io  # noqa: E402
 
 BOM = chr(0xFEFF)
@@ -123,7 +123,7 @@ class InstrumentsCopyListTests(unittest.TestCase):
     """Phase 0 installs the tools with `ap.py bootstrap`, which copies every `.py` of `tools/`:
     a sibling import of a copied tool can no longer be left out of a hand-kept `cp` list."""
 
-    PHASE = Path(__file__).resolve().parent.parent / "skills" / "autopilot" / "phases" / "0-instruments.md"
+    PHASE = Path(__file__).resolve().parent.parent / "skills" / "shopfloor" / "phases" / "0-instruments.md"
 
     def test_phase_installs_through_bootstrap_not_a_hand_kept_cp_list(self):
         text = self.PHASE.read_text(encoding="utf-8")

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-TOOLS = Path(__file__).resolve().parents[1] / "skills" / "autopilot" / "tools"
+TOOLS = Path(__file__).resolve().parents[1] / "skills" / "shopfloor" / "tools"
 sys.path.insert(0, str(TOOLS))
 import test_evidence
 import worktrees

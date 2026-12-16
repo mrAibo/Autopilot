@@ -1,35 +1,35 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/autopilot-logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/autopilot-logo-light.svg">
-    <img src="assets/autopilot-logo-light.svg" alt="Autopilot" width="440">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/shopfloor-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/shopfloor-logo-light.svg">
+    <img src="assets/shopfloor-logo-light.svg" alt="Shopfloor" width="440">
   </picture>
 </p>
 
-<h1 align="center">Autopilot 2.7</h1>
+<h1 align="center">Shopfloor 2.7</h1>
 
-<p align="center"><a href="https://github.com/mrAibo/Autopilot">GitHub: mrAibo/Autopilot</a></p>
+<p align="center"><a href="https://github.com/mrAibo/Shopfloor">GitHub: mrAibo/Shopfloor</a></p>
 
 <p align="center"><strong>Beschreibe, was gebaut werden soll – und bekomm ein fertiges Projekt.</strong></p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Deutsch</b></p>
 
-Autopilot ist ein Entwicklungs-Framework in Form eines Skills. Er nimmt deine Idee, stellt genau dort Fragen, wo sie sich verzweigt, und erledigt den Rest allein: schreibt die Spezifikation, durchdenkt, woran du nicht gedacht hast, zerlegt die Arbeit in Aufgaben und baut das ganze Projekt. Du musst weder die Spezifikation lesen noch Aufgaben einschätzen noch den Code verstehen.
+Shopfloor ist ein Entwicklungs-Framework in Form eines Skills. Er nimmt deine Idee, stellt genau dort Fragen, wo sie sich verzweigt, und erledigt den Rest allein: schreibt die Spezifikation, durchdenkt, woran du nicht gedacht hast, zerlegt die Arbeit in Aufgaben und baut das ganze Projekt. Du musst weder die Spezifikation lesen noch Aufgaben einschätzen noch den Code verstehen.
 
 Er funktioniert für sich allein: Du musst nichts weiter installieren.
 
 ### Schnellstart
 
-1. **Installieren** und den Agenten neu starten (Skills werden beim Start geladen): `npx skills add mrAibo/Autopilot`. Details und eine Variante ohne Terminal: [Installation](#installation).
-2. **Beschreiben**: `/autopilot Ich möchte einen Telegram-Bot, der Reparaturanfragen annimmt`, bei einer großen Idee `/autopilot brief.md`. Je mehr du erzählst, desto weniger wird geraten.
-3. **Bauen**: In Claude Code hält Autopilot nach dem Plan an; öffne einen **neuen Chat** im selben Ordner und tippe `/autopilot` (der Grund steht in [So benutzt du es](#so-benutzt-du-es)). Codex läuft in einem Durchgang.
+1. **Installieren** und den Agenten neu starten (Skills werden beim Start geladen): `npx skills add mrAibo/Shopfloor`. Details und eine Variante ohne Terminal: [Installation](#installation).
+2. **Beschreiben**: `/shopfloor Ich möchte einen Telegram-Bot, der Reparaturanfragen annimmt`, bei einer großen Idee `/shopfloor brief.md`. Je mehr du erzählst, desto weniger wird geraten.
+3. **Bauen**: In Claude Code hält Shopfloor nach dem Plan an; öffne einen **neuen Chat** im selben Ordner und tippe `/shopfloor` (der Grund steht in [So benutzt du es](#so-benutzt-du-es)). Codex läuft in einem Durchgang.
 4. **Zuschauen**: Der Agent öffnet das Dashboard selbst und nennt seine Adresse; die Seite aktualisiert sich von allein, kein Internet nötig.
 
 **Günstiger bauen:** Starte den Bau mit Sonnet (`claude --model sonnet`), öffne für jeden neuen Bau einen neuen Chat und schalte unnötige MCP-Server in der Bausitzung ab: Jeder vergrößert den Kontext des Orchestrators bei jedem Schritt.
 
-## Wozu Autopilot
+## Wozu Shopfloor
 
-**Erst die Schienen, dann der Zug.** Autopilot legt die Strecke, bevor die erste Codezeile entsteht: Deine Worte werden zu einer nummerierten Anforderungsliste, dann zu einer Spezifikation, dann zu kleinen Tasks. Erst danach beginnt der Bau. Nichts von dem, was du bestellt hast, geht unterwegs stillschweigend verloren.
+**Erst die Schienen, dann der Zug.** Shopfloor legt die Strecke, bevor die erste Codezeile entsteht: Deine Worte werden zu einer nummerierten Anforderungsliste, dann zu einer Spezifikation, dann zu kleinen Tasks. Erst danach beginnt der Bau. Nichts von dem, was du bestellt hast, geht unterwegs stillschweigend verloren.
 
 - **Große Projekte bleiben beherrschbar.** Die Arbeit wird in kleine Tasks zerlegt. Jeden erledigt ein frischer Agent, der nur seinen Task, den passenden Teil der Spezifikation und die vereinbarten Schnittstellen bekommt. So versinkt ein langer Bau nicht im eigenen Kontext.
 - **Weniger Nacharbeit.** Weil der Plan vor dem Code steht, musst du seltener korrigieren, weder während des Schreibens noch danach. Reviews und eine abschließende Blindprüfung gegen deine ursprünglichen Worte fangen ab, was durchrutscht. „Weniger“ ist das ehrliche Wort: Die Prüfungen schicken selbst manchmal einen Task zur Korrektur zurück.
@@ -38,16 +38,16 @@ Er funktioniert für sich allein: Du musst nichts weiter installieren.
 
 Was **nicht** behauptet wird: Eine gemessene Zahl „X % weniger Tokens“ gibt es nicht. Die zusätzlichen Review-Stufen kosten ebenfalls Tokens. Was gemessen ist und was nicht, steht in [measuring-cost.md](docs/autopilot/measuring-cost.md).
 
-### Ohne und mit Autopilot
+### Ohne und mit Shopfloor
 
-| | Ohne | Mit Autopilot |
+| | Ohne | Mit Shopfloor |
 |---|---|---|
 | Deine Anforderungen | Schrumpfen unterwegs still | Wörtlich nummeriert; nur du kannst eine streichen |
 | Lücken in der Beschreibung | Du findest sie nach dem Bau | Für dich durchdacht, so tief wie eingestellt |
 | Kontext | Ein langer Chat liest alles neu | Ein frischer Agent und ein Commit pro Task |
 | Prüfung | Du liest den Code | Blindabnahme gegen deine eigenen Worte |
 | Nächste Sitzung | Der Agent lernt das Projekt neu | `AGENTS.md` entsteht vor der ersten Codezeile |
-| Abgebrochener Chat | Von vorn anfangen | `/autopilot` macht anhand der Dateien weiter |
+| Abgebrochener Chat | Von vorn anfangen | `/shopfloor` macht anhand der Dateien weiter |
 | Deine Rolle | Manager von Agenten | Auftraggeber |
 
 ### Was du bekommst
@@ -66,7 +66,7 @@ Was **nicht** behauptet wird: Eine gemessene Zahl „X % weniger Tokens“ gibt 
 </p>
 
 <p align="center"><sub>Dashboard 3.1 · aktuelle 2.3-Vorlage · synthetische Demonstrationsdaten</sub></p>
-<p align="center"><a href="assets/dashboard-31-models.png"><img src="assets/dashboard-31-models.png" width="830" alt="Autopilot 2.3: Modelle, Token-Verbrauch und isolierte Worktrees; synthetische Demo"></a></p>
+<p align="center"><a href="assets/dashboard-31-models.png"><img src="assets/dashboard-31-models.png" width="830" alt="Shopfloor 2.3: Modelle, Token-Verbrauch und isolierte Worktrees; synthetische Demo"></a></p>
 
 **Und du siehst jederzeit, was gerade passiert.** Zu Beginn des Baus öffnet der Agent das Dashboard selbst — eine einzelne HTML-Datei, die du weder suchen noch starten musst. Die Farbe der Kopfzeile zeigt den Zustand auf einen Blick: blau — der Bau läuft, orange — er wartet auf deine Antwort, grün — fertig. Darunter: was gerade passiert, wie viel noch übrig ist, jede Aufgabe als farbiger Balken und jede deiner Anforderungen in deinen eigenen Worten. Die Zeitmesser laufen live, die Seite aktualisiert sich selbst, Internet ist nicht nötig.
 
@@ -83,7 +83,7 @@ und in der Terminal-CLI qualifiziert; siehe den Hinweis zu 2.4.0 oben.)
 Der optionale Codex-CLI-Pfad startet derzeit **keine** kostenpflichtigen Modelle.
 
 Reine Forschungs-API-Piloten und zusätzliche Supervisoren sind **nicht nötig**, um
-`/autopilot` zu nutzen. Siehe [Umfang und experimentelle Komponenten](docs/autopilot/scope-and-labs.md), [Testdetails](docs/history/STATUS.md) und
+`/shopfloor` zu nutzen. Siehe [Umfang und experimentelle Komponenten](docs/autopilot/scope-and-labs.md), [Testdetails](docs/history/STATUS.md) und
 [Host-Werkzeuge](docs/autopilot/controller.md).
 
 Gemessene Ergebnisse für 2.2 gegenüber 2.3 findest du im [reproduzierbaren Offline-Benchmark R06](docs/autopilot/r06-offline-benchmark.md). Er misst reine Host-Git-/CLI-Prüfungen ohne Modellaufrufe. **Einsparungen bei KI-Tokens zwischen 2.2 und 2.3 sind nicht belegt**; was das Modell der Hauptsitzung und das Ticket-Routing sparen, ist in [measuring-cost.md](docs/autopilot/measuring-cost.md) gemessen.
@@ -96,7 +96,7 @@ Alles Folgende sind Release-Stand und bekannte Grenzen; danach kommt die Install
 
 > **Cargo-Testprüfung nach dem Release:** [Vertrauenswürdige Offline-Cargo-Integrationstests](docs/autopilot/trusted-cargo-tests.md) werden auf dem aktuellen Entwicklungsstand `main` für eingeschränkte, eigenständige Rust-Crates ohne Abhängigkeiten unterstützt, mit Test/Manifest/Lock fest an die Basis gebunden, unabhängigem Wiederholungslauf auf dem Host und ohne beliebige Befehle. Das ändert **nicht** den veröffentlichten, rein Python-basierten Tag `v2.3.0` und bedeutet keine Sandbox.
 
-> **Git-Vorabprüfung für bestehende Projekte:** Eine [schreibgeschützte Repository-Diagnose](docs/autopilot/repository-preflight.md) erkennt grundlegende Hindernisse für die Git-Isolation, ohne Dateien zu ändern oder Dateinamen preiszugeben. Das ist projektunabhängige Autopilot-Funktionalität.
+> **Git-Vorabprüfung für bestehende Projekte:** Eine [schreibgeschützte Repository-Diagnose](docs/autopilot/repository-preflight.md) erkennt grundlegende Hindernisse für die Git-Isolation, ohne Dateien zu ändern oder Dateinamen preiszugeben. Das ist projektunabhängige Shopfloor-Funktionalität.
 
 > **Routing nur nach Modell (Änderung nach 2.3):** Wenn ein Host das Modell des benannten Agenten wirklich durchsetzen, aber keinen Effort setzen kann, erlaubt `effort_selection:false` Profile ohne Effort-Feld. Der angezeigte Effort ist nur ein Hinweis. Die Prüfungen von Modell, Name und Host bleiben Pflicht; die native Agentenunterstützung der Codex-GUI wird durch diese Änderung **nicht** freigeschaltet. Siehe [Modell-Routing](docs/autopilot/model-routing.md).
 
@@ -106,10 +106,10 @@ Alles Folgende sind Release-Stand und bekannte Grenzen; danach kommt die Install
 
 > **Release-Qualifikation:** [R01–R06-Nachweise und der abgegrenzte Support in 2.3.0](docs/autopilot/release-readiness.md) — der sequenzielle Host-Modus von Codex ist veröffentlicht; native benannte GUI-Agenten und Modellerzwingung sind weiterhin nicht verifiziert; das strikte Routing von Claude Code ist in 2.4.0 stabil (Desktop-App und Terminal-CLI).
 
-> **Autopilot 2.3.0 — eingeschränkter Codex-Release.** Unterstützter Ablauf: expliziter [sequenzieller Host-Modus](docs/autopilot/sequential-host.md) mit jeweils einem Git-isolierten Ticket und unabhängiger Verifikation per Python-unittest auf dem Host. **Nicht enthalten:** garantierte native benannte Subagenten der Codex-GUI, erzwungenes GUI-Modell/Effort, verifizierte Abo-Abrechnung oder automatische CLI-/API-Inferenz. Siehe [Release-Umfang](docs/autopilot/release-readiness.md), [STATUS.md](docs/history/STATUS.md) und [brief.md](brief.md).
+> **Shopfloor 2.3.0 — eingeschränkter Codex-Release.** Unterstützter Ablauf: expliziter [sequenzieller Host-Modus](docs/autopilot/sequential-host.md) mit jeweils einem Git-isolierten Ticket und unabhängiger Verifikation per Python-unittest auf dem Host. **Nicht enthalten:** garantierte native benannte Subagenten der Codex-GUI, erzwungenes GUI-Modell/Effort, verifizierte Abo-Abrechnung oder automatische CLI-/API-Inferenz. Siehe [Release-Umfang](docs/autopilot/release-readiness.md), [STATUS.md](docs/history/STATUS.md) und [brief.md](brief.md).
 
-> **Autopilot 2.4.0 — Claude Code.** Claude Code mit Abonnement wird im strikten Routing-Modus unterstützt und wurde live in der Desktop-App und in der Terminal-CLI (headless `claude -p`) qualifiziert: siehe [claude-code.md](docs/autopilot/claude-code.md) und die [Qualifikationsergebnisse](docs/autopilot/claude-qualification.md). Bekannte Grenzen:
-> - parallele Tickets sind nur mit `--isolated-tickets` (Autopilot-eigene Worktrees) live getestet; in einem gemeinsamen Baum führe sie einzeln aus;
+> **Shopfloor 2.4.0 — Claude Code.** Claude Code mit Abonnement wird im strikten Routing-Modus unterstützt und wurde live in der Desktop-App und in der Terminal-CLI (headless `claude -p`) qualifiziert: siehe [claude-code.md](docs/autopilot/claude-code.md) und die [Qualifikationsergebnisse](docs/autopilot/claude-qualification.md). Bekannte Grenzen:
+> - parallele Tickets sind nur mit `--isolated-tickets` (Shopfloor-eigene Worktrees) live getestet; in einem gemeinsamen Baum führe sie einzeln aus;
 > - nutze `/subtask` und `/fork` nicht während strikter Tickets;
 > - ein eigener `ANTHROPIC_BASE_URL`-/`ANTHROPIC_MODEL`-Router ändert, was läuft und was die Attestierung sieht.
 
@@ -120,9 +120,9 @@ Alles Folgende sind Release-Stand und bekannte Grenzen; danach kommt die Install
 Öffne deinen KI-Agenten — Claude Code, Cursor, Codex — und füge das hier ein:
 
 ```
-Installiere mir den Skill Autopilot. Führe im Terminal aus:
+Installiere mir den Skill Shopfloor. Führe im Terminal aus:
 
-npx skills add mrAibo/Autopilot --skill autopilot -g -y -a <setz dich selbst ein: claude-code, cursor, codex>
+npx skills add mrAibo/Shopfloor --skill shopfloor -g -y -a <setz dich selbst ein: claude-code, cursor, codex>
 
 Falls npx nicht gefunden wird, gib mir einen Link zum Download von Node.js und warte.
 Installiere sonst nichts.
@@ -138,7 +138,7 @@ Dieser Befehl ist für die **erste** Installation. Das spätere Aktualisieren l�
 Kopiere diese Zeile:
 
 ```bash
-npx skills add mrAibo/Autopilot
+npx skills add mrAibo/Shopfloor
 ```
 
 Der Installer fragt, welche Skills für welche Agenten installiert werden sollen — bestätige einfach.
@@ -147,12 +147,12 @@ Der Installer fragt, welche Skills für welche Agenten installiert werden sollen
 <summary>Installation in einer Zeile, ohne Rückfragen</summary>
 
 ```bash
-npx skills add mrAibo/Autopilot --skill autopilot -a claude-code -g -y
+npx skills add mrAibo/Shopfloor --skill shopfloor -a claude-code -g -y
 ```
 
 | Flag | Was es bewirkt |
 |------|----------------|
-| `--skill autopilot` | Installiert nur Autopilot |
+| `--skill shopfloor` | Installiert nur Shopfloor |
 | `-a claude-code` | Installiert für Claude Code |
 | `-g` | Global — der Skill steht in jedem Projekt zur Verfügung |
 | `-y` | Keine Rückfragen |
@@ -170,31 +170,31 @@ Ohne `-g` wird der Skill nur in den aktuellen Projektordner installiert.
 Öffne deinen Agenten im Ordner des künftigen Projekts und tippe:
 
 ```
-/autopilot Ich möchte einen Telegram-Bot, der Reparaturanfragen für Haushaltsgeräte annimmt
+/shopfloor Ich möchte einen Telegram-Bot, der Reparaturanfragen für Haushaltsgeräte annimmt
 und in eine Google-Tabelle schreibt
 ```
 
-Autopilot startet **nur mit diesem Befehl**. Von selbst startet er nie, auch nicht, wenn du „bau es einfach“ schreibst: Er legt ein Repository an, schreibt Code und committet, und das soll nur auf dein Wort hin beginnen.
+Shopfloor startet **nur mit diesem Befehl**. Von selbst startet er nie, auch nicht, wenn du „bau es einfach“ schreibst: Er legt ein Repository an, schreibt Code und committet, und das soll nur auf dein Wort hin beginnen.
 
 ### In Claude Code: zwei Durchgänge — Plan, dann Bau
 
 Ein Projekt (neu oder bestehend) braucht **zwei Chats** im selben Ordner:
 
-1. **Plan.** Öffne einen Chat im Projektordner. Wähle das Modell: **Sonnet** für normale Aufgaben, **Opus** nur, wenn die Idee groß oder noch unscharf ist. Tippe `/autopilot` mit deiner Idee oder einer Datei (`/autopilot brief.md`). Beantworte die Fragen. Autopilot schreibt die Spezifikation und die Aufgabenliste, registriert die Bau-Agenten und **hält an** mit: *„Die Bau-Agenten sind registriert … öffne einen neuen Chat in diesem Ordner und tippe `/autopilot`“*.
-2. **Bau.** Öffne einen **neuen** Chat im selben Ordner, wähle **Sonnet**, tippe nur `/autopilot`. Er übernimmt den Plan und baut das Projekt bis zum Ende: wieder ohne Fragen, das Dashboard zeigt den Fortschritt, am Ende kommt ein Bericht.
+1. **Plan.** Öffne einen Chat im Projektordner. Wähle das Modell: **Sonnet** für normale Aufgaben, **Opus** nur, wenn die Idee groß oder noch unscharf ist. Tippe `/shopfloor` mit deiner Idee oder einer Datei (`/shopfloor brief.md`). Beantworte die Fragen. Shopfloor schreibt die Spezifikation und die Aufgabenliste, registriert die Bau-Agenten und **hält an** mit: *„Die Bau-Agenten sind registriert … öffne einen neuen Chat in diesem Ordner und tippe `/shopfloor`“*.
+2. **Bau.** Öffne einen **neuen** Chat im selben Ordner, wähle **Sonnet**, tippe nur `/shopfloor`. Er übernimmt den Plan und baut das Projekt bis zum Ende: wieder ohne Fragen, das Dashboard zeigt den Fortschritt, am Ende kommt ein Bericht.
 
 Warum zwei Chats: Claude Code sieht nur Agenten, die beim Start des Chats schon existierten, deshalb kann der Bau nicht im Planungs-Chat laufen. Und ein frischer Chat mit Sonnet ist der günstigere Weg zu bauen (in unserer Messung etwa die Hälfte der Kosten gegenüber dem ganzen Lauf auf Opus).
 
-Terminal: `claude --model opus` (oder `sonnet`) → `/autopilot …`; danach ein neues `claude --model sonnet` → `/autopilot`. Bricht ein Chat an irgendeiner Stelle ab, öffne einen neuen im Ordner und tippe `/autopilot` — der Lauf geht dort weiter, wo er stehen geblieben ist. **Codex** arbeitet wie bisher in einem Durchgang.
+Terminal: `claude --model opus` (oder `sonnet`) → `/shopfloor …`; danach ein neues `claude --model sonnet` → `/shopfloor`. Bricht ein Chat an irgendeiner Stelle ab, öffne einen neuen im Ordner und tippe `/shopfloor` — der Lauf geht dort weiter, wo er stehen geblieben ist. **Codex** arbeitet wie bisher in einem Durchgang.
 
 **Wenn die Aufgabe groß ist, leg sie in eine Datei.** Eine ausführliche Beschreibung passt nicht in eine Chatzeile, und du solltest sie nicht kürzen: Je mehr du erzählst, desto weniger muss für dich geraten werden. Lege neben dem Projekt eine Datei an — beliebiger Name, `brief.md`, `idea.txt`, `task.md` — und beschreibe darin alles frei: was das Projekt ist, für wen, was es können muss, was dir an der Konkurrenz nicht gefällt, welche Budget- und Terminvorgaben es gibt. Dann verweise einfach darauf:
 
 ```
-/autopilot brief.md
+/shopfloor brief.md
 ```
 
 ```
-/autopilot deep docs/idea.md aber ohne Kartenzahlung
+/shopfloor deep docs/idea.md aber ohne Kartenzahlung
 ```
 
 Der Agent liest die Datei und übernimmt ihren Inhalt als Aufgabe; deine Datei bleibt unberührt, und eine Kopie landet in `.autopilot/` — gegen genau diese Kopie wird das Ergebnis am Ende geprüft. Wörter, die hinter dem Pfad stehen, gehören zur selben Aufgabe.
@@ -221,11 +221,11 @@ Fragen kommen in **Runden**: mehrere auf einmal, nummeriert, jeweils mit der Ant
 
 | Du willst … | Durchgang 1 (Plan) | Durchgang 2 (Bau) |
 |---|---|---|
-| **Ein neues Projekt bauen** | Leerer Ordner, Sonnet (Opus bei großer oder unscharfer Idee): `/autopilot <Idee>` oder `/autopilot brief.md`, Fragen beantworten | Neuer Chat, Sonnet: `/autopilot` |
-| **Eine Funktion zu einem vorhandenen Projekt hinzufügen** | Projektwurzel, Sonnet: `/autopilot füge CSV-Export hinzu, API und Daten unverändert lassen` | Neuer Chat, Sonnet: `/autopilot` |
-| **Probleme in einem Projekt finden** | Projektwurzel, Sonnet: `/autopilot Audit` (oder `Audit: Sicherheit`) — nur lesend, schreibt `.autopilot/audits/<Datum>-audit.md` | — |
-| **Gefundenes aus dem Audit beheben** | Befunde im Bericht mit `[x]` anhaken, dann `/autopilot .autopilot/audits/<Datum>-audit.md` | Neuer Chat, Sonnet: `/autopilot` |
-| **Nach einer Pause oder einem abgebrochenen Chat weitermachen** | — | Neuer Chat im selben Ordner: `/autopilot` — macht an derselben Stelle weiter |
+| **Ein neues Projekt bauen** | Leerer Ordner, Sonnet (Opus bei großer oder unscharfer Idee): `/shopfloor <Idee>` oder `/shopfloor brief.md`, Fragen beantworten | Neuer Chat, Sonnet: `/shopfloor` |
+| **Eine Funktion zu einem vorhandenen Projekt hinzufügen** | Projektwurzel, Sonnet: `/shopfloor füge CSV-Export hinzu, API und Daten unverändert lassen` | Neuer Chat, Sonnet: `/shopfloor` |
+| **Probleme in einem Projekt finden** | Projektwurzel, Sonnet: `/shopfloor Audit` (oder `Audit: Sicherheit`) — nur lesend, schreibt `.autopilot/audits/<Datum>-audit.md` | — |
+| **Gefundenes aus dem Audit beheben** | Befunde im Bericht mit `[x]` anhaken, dann `/shopfloor .autopilot/audits/<Datum>-audit.md` | Neuer Chat, Sonnet: `/shopfloor` |
+| **Nach einer Pause oder einem abgebrochenen Chat weitermachen** | — | Neuer Chat im selben Ordner: `/shopfloor` — macht an derselben Stelle weiter |
 
 In **Codex** ist jedes Szenario ein Durchgang, ohne zweiten Chat. Den Fortschritt zeigt das Dashboard, das der Agent selbst öffnet; am Ende kommt ein Bericht in einfachen Worten.
 
@@ -233,17 +233,17 @@ In **Codex** ist jedes Szenario ein Durchgang, ohne zweiten Chat. Den Fortschrit
 
 ## Ein vorhandenes Projekt weiterentwickeln
 
-**Autopilot ist nicht auf neue Repositories beschränkt.** Öffne Codex, Claude Code oder
+**Shopfloor ist nicht auf neue Repositories beschränkt.** Öffne Codex, Claude Code oder
 einen anderen Skill-fähigen Agenten **im Wurzelverzeichnis deines bestehenden Projekts**, nicht
-im Quellrepository von Autopilot. Stelle sicher, dass der Skill installiert ist, und starte
+im Quellrepository von Shopfloor. Stelle sicher, dass der Skill installiert ist, und starte
 eine neue Aufgabe, die beschreibt, was sich ändern soll:
 
 ```text
-/autopilot Erweitere diese bestehende Anwendung um einen CSV-Export.
+/shopfloor Erweitere diese bestehende Anwendung um einen CSV-Export.
 Erhalte die aktuelle API, die Datenbank, die Tests und die Nutzerdaten.
 ```
 
-Oder schreibe deinen Wunsch in eine Datei im Projekt und rufe `/autopilot brief.md` auf.
+Oder schreibe deinen Wunsch in eine Datei im Projekt und rufe `/shopfloor brief.md` auf.
 Der Agent untersucht zuerst das Repository, seinen Git-Verlauf und Worktree,
 `AGENTS.md` / `CLAUDE.md`, den aktuellen Stack, die Tests und festgehaltene Entscheidungen.
 Er **nutzt den vorhandenen Code weiter**, schreibt Anforderungen für die *neue Änderung*
@@ -258,7 +258,7 @@ Um **denselben abgeschlossenen Lauf** zu erweitern, statt einen eigenen anzulege
 gibt es im Skill den dokumentierten Weg `reopen`. In keinem der beiden Fälle muss
 das Projekt von Grund auf neu gebaut werden.
 
-> **Ein vorhandenes Projekt prüfen.** `/autopilot Audit` (oder `/autopilot Audit: Sicherheit und Performance`) liest das Projekt und schreibt einen Bericht nach `.autopilot/audits/<Datum>-audit.md` – sonst ändert es nichts: keine Änderungen, keine Commits, keine Installationen, kein Netzwerk. Günstige Explorer prüfen parallel je einen Bereich (Korrektheit, Sicherheit, Performance, Tests, toter Code, Doku, Abhängigkeiten), und ein stärkerer Prüfer behält nur, was er im Code mit einem konkreten Fehlerszenario bestätigt. Jeder Befund hat eine ID (`A01`…) und ein Kästchen. Hake an, was behoben werden soll, und starte `/autopilot .autopilot/audits/<Datei>.md` – der Build übernimmt nur die angehakten Punkte. Details: [docs/autopilot/audit.md](docs/autopilot/audit.md).
+> **Ein vorhandenes Projekt prüfen.** `/shopfloor Audit` (oder `/shopfloor Audit: Sicherheit und Performance`) liest das Projekt und schreibt einen Bericht nach `.autopilot/audits/<Datum>-audit.md` – sonst ändert es nichts: keine Änderungen, keine Commits, keine Installationen, kein Netzwerk. Günstige Explorer prüfen parallel je einen Bereich (Korrektheit, Sicherheit, Performance, Tests, toter Code, Doku, Abhängigkeiten), und ein stärkerer Prüfer behält nur, was er im Code mit einem konkreten Fehlerszenario bestätigt. Jeder Befund hat eine ID (`A01`…) und ein Kästchen. Hake an, was behoben werden soll, und starte `/shopfloor .autopilot/audits/<Datei>.md` – der Build übernimmt nur die angehakten Punkte. Details: [docs/autopilot/audit.md](docs/autopilot/audit.md).
 
 ## Fortsetzen, wenn ein Agent oder Chat unterbrochen wurde
 
@@ -267,11 +267,11 @@ geschlossenem Terminal oder verlorenem Chat **dasselbe Projektverzeichnis** in e
 neuen Agentensitzung und gib ein:
 
 ```text
-/autopilot
+/shopfloor
 ```
 
 Der Projektagent — nicht du — folgt dann
-[`phases/0-resume.md`](skills/autopilot/phases/0-resume.md):
+[`phases/0-resume.md`](skills/shopfloor/phases/0-resume.md):
 
 1. Den unfertigen Lauf anhand von `.autopilot/state.js` identifizieren; das Gedächtnis des Projekts
    (`AGENTS.md` / `CLAUDE.md`), sein Manifest, datierte
@@ -298,28 +298,28 @@ statt so zu tun, als hätte er weitergemacht.
 
 Das ist die **Fortsetzung eines unfertigen Laufs**; für *neue Arbeit nach einem abgeschlossenen
 Lauf* gilt der vorige Abschnitt. Lies die ausführliche
-[Entscheidungstabelle der Vorabprüfung](skills/autopilot/phases/0-preflight.md)
+[Entscheidungstabelle der Vorabprüfung](skills/shopfloor/phases/0-preflight.md)
 und die [Worktree-Wiederherstellungsregeln](docs/autopilot/worktrees.md).
 
 ---
 
 ## Vier Modi
 
-Nach `/autopilot` kannst du ergänzen, wie eng du beteiligt sein willst. Ergänzt du nichts, bekommst du **Halbautomatik**.
+Nach `/shopfloor` kannst du ergänzen, wie eng du beteiligt sein willst. Ergänzt du nichts, bekommst du **Halbautomatik**.
 
 | Modus | Wie du ihn einschaltest | Was du gefragt wirst |
 |---|---|---|
-| **Vollautomatisch** | `/autopilot full ...` oder „vollautomatisch“ | Nichts. Am Ende — eine Liste der Entscheidungen, die für dich getroffen wurden |
+| **Vollautomatisch** | `/shopfloor full ...` oder „vollautomatisch“ | Nichts. Am Ende — eine Liste der Entscheidungen, die für dich getroffen wurden |
 | **Halbautomatik** *(Standard)* | nichts zu ergänzen | Nur, was die Aufgabe offenlässt: meist eine oder zwei Fragerunden. Ist alles klar — keine |
-| **Interview** | `/autopilot interview ...`, „interviewe mich“, „frag mich alles“ | Jede Verzweigung, dazu die Stellen, an denen die Idee scheitern könnte. Dann baut er allein |
-| **Manuell** | `/autopilot manual ...` oder „jeden Schritt freigeben“ | Wie Interview, danach dein „ok“ zur Spezifikation und zur Aufgabenliste |
+| **Interview** | `/shopfloor interview ...`, „interviewe mich“, „frag mich alles“ | Jede Verzweigung, dazu die Stellen, an denen die Idee scheitern könnte. Dann baut er allein |
+| **Manuell** | `/shopfloor manual ...` oder „jeden Schritt freigeben“ | Wie Interview, danach dein „ok“ zur Spezifikation und zur Aufgabenliste |
 
 ```
-/autopilot full eine Landingpage für einen Pizza-Lieferdienst
+/shopfloor full eine Landingpage für einen Pizza-Lieferdienst
 
-/autopilot Ein Telegram-Bot zur Buchung von Maniküre-Terminen
+/shopfloor Ein Telegram-Bot zur Buchung von Maniküre-Terminen
 
-/autopilot manual CRM für eine Autowerkstatt, ich möchte die Spezifikation selbst freigeben
+/shopfloor manual CRM für eine Autowerkstatt, ich möchte die Spezifikation selbst freigeben
 ```
 
 Die Wörter `full`, `semi`, `interview`, `manual` schreibst du ohne Bindestriche. Den Modus kannst du unterwegs ändern — „wechsle auf manuell“ — er gilt ab der nächsten Stufe.
@@ -334,16 +334,16 @@ Ein eigener Regler, unabhängig vom Modus. Der Modus bestimmt, **wie viel du gef
 
 | Tiefe | Wie du sie einschaltest | Was der Agent tut |
 |---|---|---|
-| **Strict** | `/autopilot strict ...` oder „genau wie geschrieben“ | Nur, was du geschrieben hast. Keine eigenen Funktionen — auch keine guten. Fehler und leere Zustände werden trotzdem behandelt: Ohne sie funktioniert eine Anforderung schlicht nicht |
+| **Strict** | `/shopfloor strict ...` oder „genau wie geschrieben“ | Nur, was du geschrieben hast. Keine eigenen Funktionen — auch keine guten. Fehler und leere Zustände werden trotzdem behandelt: Ohne sie funktioniert eine Anforderung schlicht nicht |
 | **Normal** *(Standard)* | nichts zu ergänzen | Arbeitet die Lücken durch, die das Ergebnis offensichtlich verderben würden. Er darf Eigenes ergänzen, aber jeweils an eine deiner Anforderungen gebunden |
-| **Maximum** | `/autopilot deep ...` oder „geh in die Tiefe“, „denk es durch“ | Jede Anforderung durchläuft die volle Checkliste: erster Start, leerer Bildschirm, falsche Eingabe, Fehlschlag, abgebrochene Verbindung, Wachstum, Berechtigungen, Folgen |
+| **Maximum** | `/shopfloor deep ...` oder „geh in die Tiefe“, „denk es durch“ | Jede Anforderung durchläuft die volle Checkliste: erster Start, leerer Bildschirm, falsche Eingabe, Fehlschlag, abgebrochene Verbindung, Wachstum, Berechtigungen, Folgen |
 
 ```
-/autopilot strict ein Feedback-Formular, genau wie beschrieben
+/shopfloor strict ein Feedback-Formular, genau wie beschrieben
 
-/autopilot deep ein Online-Shop für Keramik
+/shopfloor deep ein Online-Shop für Keramik
 
-/autopilot full deep ein Marktplatz für Handwerker
+/shopfloor full deep ein Marktplatz für Handwerker
 ```
 
 Die Reihenfolge der Wörter ist egal, beide Einstellungen sind optional. Wie den Modus kannst du auch die Tiefe unterwegs ändern: „weniger Eigenes“ oder „denk mehr durch“.
@@ -358,13 +358,13 @@ Gibt es Websites, Apps oder Texte, denen das Ergebnis ähneln soll, sag es, wenn
 
 ---
 
-## Zwei Dinge, die Autopilot anders macht
+## Zwei Dinge, die Shopfloor anders macht
 
 ### Deine Aufgabe geht unterwegs nicht verloren
 
 Das übliche Problem beim Bauen „nach Beschreibung“: Du diktierst ein großes Briefing, dann kommen Fragen, eine Spezifikation, Aufgaben, Code — und am Ende fehlt die Hälfte dessen, was du verlangt hast. Nicht, weil sich jemand geweigert hätte, sondern weil es an irgendeinem Schritt nicht mehr erwähnt wurde.
 
-Autopilots erster Schritt ist, deinen Text in **nummerierte Anforderungen** zu zerlegen und sie wortwörtlich festzuhalten. Ab dann hat jede Anforderung einen Status, und jede Stufe hat eine Prüfung:
+Shopfloors erster Schritt ist, deinen Text in **nummerierte Anforderungen** zu zerlegen und sie wortwörtlich festzuhalten. Ab dann hat jede Anforderung einen Status, und jede Stufe hat eine Prüfung:
 
 - nach der Spezifikation — keine Anforderung bleibt ohne Abschnitt;
 - nach der Aufteilung — jede Anforderung hat eine Aufgabe, **und jede Aufgabe hat eine Anforderung** (das fängt Arbeit ab, die niemand bestellt hat);
@@ -376,7 +376,7 @@ Autopilots erster Schritt ist, deinen Text in **nummerierte Anforderungen** zu z
 
 In einem Briefing beschreibst du, wie alles funktioniert, wenn alles gut geht. Du beschreibst nicht, was auf einem leeren Bildschirm erscheinen soll, was passiert, wenn die Verbindung abbricht, was geschieht, wenn jemand zweimal auf „Senden“ drückt, oder was ein Mensch beim allerersten Start sieht. Das ist kein Versäumnis — auf dieser Ebene beschreibt man eine Aufgabe einfach nicht.
 
-Das Durchdenken ist ein großer Teil von Autopilots Wert, und wie viel davon passiert, legst du mit der [Tiefe](#tiefe) fest. Bei normaler Tiefe schließt der Agent die Lücken, die das Ergebnis offensichtlich verderben würden; bei maximaler Tiefe schickt er jede Anforderung durch die volle Checkliste. Manches entscheidet er selbst (eine Fehlermeldung, sinnvolle Grenzen); wo die Entscheidung wirklich bei dir liegt, macht er daraus eine Frage.
+Das Durchdenken ist ein großer Teil von Shopfloors Wert, und wie viel davon passiert, legst du mit der [Tiefe](#tiefe) fest. Bei normaler Tiefe schließt der Agent die Lücken, die das Ergebnis offensichtlich verderben würden; bei maximaler Tiefe schickt er jede Anforderung durch die volle Checkliste. Manches entscheidet er selbst (eine Fehlermeldung, sinnvolle Grenzen); wo die Entscheidung wirklich bei dir liegt, macht er daraus eine Frage.
 
 Bei maximaler Tiefe entfaltet sich eine Anforderung aus dem Briefing zu mehreren ausgearbeiteten Szenarien — so vielen, wie sie wirklich Seiten hat. Das ist der Unterschied zwischen „läuft in der Demo“ und „läuft“.
 
@@ -390,7 +390,7 @@ Bei maximaler Tiefe entfaltet sich eine Anforderung aus dem Briefing zu mehreren
 
 **Bau-Fortschritt — jeder Zustand hat seine eigene Farbe.** Grün — Aufgabe fertig, orange gestreift — wird geschrieben, türkis — im Review, lila — vom Review zur Nachbesserung zurückgekommen, rot — fehlgeschlagen, gestrichelt — wartet, bis sie dran ist. Unter einem Nachbesserungs- oder Review-Balken steht, warum. Aufgaben sind in Wellen gruppiert: Du siehst, was parallel läuft und worauf die nächste Welle wartet.
 
-**Deine Worte.** Jede Anforderung aus dem Briefing — als dein Zitat, mit dem, was daraus wurde: erledigt, in Arbeit, braucht deine Daten, verschoben, von dir gestrichen. Bei Verschobenem und Platzhaltern steht der Grund. Das ist Autopilots wichtigstes Versprechen — nichts verschwindet stillschweigend — und hier kannst du es mit eigenen Augen prüfen.
+**Deine Worte.** Jede Anforderung aus dem Briefing — als dein Zitat, mit dem, was daraus wurde: erledigt, in Arbeit, braucht deine Daten, verschoben, von dir gestrichen. Bei Verschobenem und Platzhaltern steht der Grund. Das ist Shopfloors wichtigstes Versprechen — nichts verschwindet stillschweigend — und hier kannst du es mit eigenen Augen prüfen.
 
 
 | Block | Was er zeigt |
@@ -402,22 +402,22 @@ Bei maximaler Tiefe entfaltet sich eine Anforderung aus dem Briefing zu mehreren
 | **Tests und Zeit** | Wie viele Tests grün sind; Arbeitszeit ohne Leerlauf und ohne das Warten auf deine Antwort |
 | **Im Bericht** | Blindabnahme und ihre Abweichungen, offene Fragen, Review-Anmerkungen mit ihrer Stelle im Code |
 
-Auch wenn das Projekt klein ist und als einzelne Aufgabe gebaut wird, füllt sich das Dashboard genauso: Stufen, Anforderungen, Tests, Commit und Platzhalter. Reißt die Sitzung ab, tippe `/autopilot` ohne weitere Worte — der Agent stellt den Zustand aus den Dateien wieder her und macht dort weiter, wo er aufgehört hat.
+Auch wenn das Projekt klein ist und als einzelne Aufgabe gebaut wird, füllt sich das Dashboard genauso: Stufen, Anforderungen, Tests, Commit und Platzhalter. Reißt die Sitzung ab, tippe `/shopfloor` ohne weitere Worte — der Agent stellt den Zustand aus den Dateien wieder her und macht dort weiter, wo er aufgehört hat.
 
 ---
 
 ## Das Projekt erinnert sich selbst
 
-Der übliche Ärger in der zweiten Sitzung: Der Agent öffnet ein fertiges Projekt und braucht eine halbe Stunde, um herauszufinden, was hier überhaupt gebaut wurde — auf dein Geld. Autopilot behebt das mit einer Projektbeschreibung im Wurzelverzeichnis — `AGENTS.md`.
+Der übliche Ärger in der zweiten Sitzung: Der Agent öffnet ein fertiges Projekt und braucht eine halbe Stunde, um herauszufinden, was hier überhaupt gebaut wurde — auf dein Geld. Shopfloor behebt das mit einer Projektbeschreibung im Wurzelverzeichnis — `AGENTS.md`.
 
 Die Datei entsteht **sofort**, noch vor der ersten Codezeile: der Name, die Startbefehle. Danach kommt nur hinein, was unterwegs wirklich herausgefunden wurde — der echte Prüfbefehl, Stolperfallen, in die schon jemand getreten ist, eine neue Umgebungsvariable. Ganz am Ende liest ein separater Agent den **fertigen Code** (nicht die Spezifikation — sonst würde die Beschreibung von Plänen erzählen) und schreibt Wegweiser: wie man es startet, wo was liegt, wo es wehtut. Bei einem großen Projekt wandert die Architektur nach `docs/architecture.md` und Entscheidungen samt Gründen nach `docs/adr/`.
 
 | | |
 |---|---|
 | Welche Datei | `AGENTS.md` — gelesen von Claude Code, Codex, Cursor und anderen Agenten. Daneben liegt eine `CLAUDE.md` mit der einen Zeile `@AGENTS.md`: Ohne sie überspringt Claude Code `AGENTS.md`, wenn irgendwo weiter oben im Ordnerbaum eine andere `CLAUDE.md` liegt |
-| Du hast schon eine eigene `CLAUDE.md` oder `AGENTS.md` | Autopilot **fasst sie nicht an**. Am Ende schlägt er vor, was ergänzt werden könnte — neue Befehle, Variablen, Stolperfallen — und fragt, ob er es anwenden soll. Im vollautomatischen Modus bleibt der Vorschlag einfach als Datei liegen |
+| Du hast schon eine eigene `CLAUDE.md` oder `AGENTS.md` | Shopfloor **fasst sie nicht an**. Am Ende schlägt er vor, was ergänzt werden könnte — neue Befehle, Variablen, Stolperfallen — und fragt, ob er es anwenden soll. Im vollautomatischen Modus bleibt der Vorschlag einfach als Datei liegen |
 | Umfang | Proportional zum Projekt und kurz: Jede Zeile dieser Datei wird in jeder künftigen Sitzung gelesen |
-| Dein Text | Alles, was du geschrieben hast, ist unantastbar. Autopilot schreibt nur innerhalb seiner eigenen Markierungen |
+| Dein Text | Alles, was du geschrieben hast, ist unantastbar. Shopfloor schreibt nur innerhalb seiner eigenen Markierungen |
 
 ---
 
@@ -438,7 +438,7 @@ Das Hauptprinzip: **Die Reihenfolge ist das Produkt**. Code wird in der vorletzt
 
 ### Zur Aufteilung in Aufgaben
 
-Jede Aufgabe ist ein eigener Agent, der sich von null in das Projekt einarbeiten muss: Verträge lesen, Code studieren, den Stack klären. Das ist teuer. Deshalb teilt Autopilot nach Codeumfang auf, nicht nach „je kleiner, desto sicherer“: Ein Agent schreibt etwa 3.000 Zeilen, Tests eingeschlossen.
+Jede Aufgabe ist ein eigener Agent, der sich von null in das Projekt einarbeiten muss: Verträge lesen, Code studieren, den Stack klären. Das ist teuer. Deshalb teilt Shopfloor nach Codeumfang auf, nicht nach „je kleiner, desto sicherer“: Ein Agent schreibt etwa 3.000 Zeilen, Tests eingeschlossen.
 
 | Umfang | Wie viele Aufgaben |
 |---|---|
@@ -453,7 +453,7 @@ Auch am anderen Ende gibt es eine Grenze. Bei jedem Schritt liest ein Agent sein
 
 ### Zur Entwicklung
 
-| Was Autopilot tut | Warum |
+| Was Shopfloor tut | Warum |
 |---|---|
 | Jede Aufgabe erledigt ein eigener Agent | Er verheddert sich nicht im angesammelten Kontext und zerstört nicht, was funktionierte |
 | Gibt dem nächsten Agenten die Verträge früherer Aufgaben mit | Sonst erfindet Aufgabe sechs neu, was Aufgabe drei gebaut hat |
@@ -470,9 +470,9 @@ Auch am anderen Ende gibt es eine Grenze. Bei jedem Schritt liest ein Agent sein
 
 ### Sparsamer arbeiten
 
-- **Modell der Hauptsitzung.** Für normale Arbeit starte `/autopilot` einfach mit Sonnet. Opus lohnt sich nur bei einer komplexen oder unscharfen Idee, und dann in drei Schritten: (1) starte `/autopilot` mit Opus und lass Briefing, Spezifikation und Plan durchlaufen; (2) wenn der Plan steht, öffne einen **neuen Chat im selben Ordner** mit Sonnet (Desktop-App: Modellauswahl; CLI: `claude --model sonnet` oder `/model sonnet` vor der Eingabe); (3) tippe dort `/autopilot` — der Lauf setzt anhand der Dateien in `.autopilot/` beim Bau fort, und der neue Chat beginnt mit kleinem Kontext. Lass den alten Chat ungenutzt. Autopilot schlägt das am Ende der Planphase selbst vor. In einem strikten Claude-Code-Lauf ist der neue Chat **Pflicht**, auch mit Sonnet: Die Bau-Agenten, die Autopilot am Ende des Plans registriert, sieht Claude Code erst in einer neuen Sitzung, deshalb hält der Plan-Chat dort an. Die Hauptunterhaltung lebt den ganzen Lauf und liest bei jedem Schritt ihren wachsenden Kontext neu, deshalb ist sie der größte Kostenfaktor. In einem kleinen gemessenen Lauf (3 Tickets, Claude-Desktop-App, OpenTelemetry-Schätzung) lag die Hauptsitzung auf Opus bei etwa 1,40 USD und alle drei Subagenten zusammen bei etwa 0,054 USD, rund 96 % der Schätzung; ein zweiter Lauf (2 Tickets, Terminal-CLI, Opus) kam auf etwa 1,20 USD. Das sind `cost.usage`-Schätzungen, keine Abo-Abbuchungen, aus zwei kleinen Läufen; bei größeren Projekten verschiebt sich der Anteil zu den Subagenten. Ein A/B-Vergleich desselben 3-Ticket-Laufs mit der Hauptsitzung auf **Sonnet** kam auf etwa 0,68 USD statt etwa 1,45 USD auf Opus — rund 53 % weniger. Details: [measuring-cost.md](docs/autopilot/measuring-cost.md).
+- **Modell der Hauptsitzung.** Für normale Arbeit starte `/shopfloor` einfach mit Sonnet. Opus lohnt sich nur bei einer komplexen oder unscharfen Idee, und dann in drei Schritten: (1) starte `/shopfloor` mit Opus und lass Briefing, Spezifikation und Plan durchlaufen; (2) wenn der Plan steht, öffne einen **neuen Chat im selben Ordner** mit Sonnet (Desktop-App: Modellauswahl; CLI: `claude --model sonnet` oder `/model sonnet` vor der Eingabe); (3) tippe dort `/shopfloor` — der Lauf setzt anhand der Dateien in `.autopilot/` beim Bau fort, und der neue Chat beginnt mit kleinem Kontext. Lass den alten Chat ungenutzt. Shopfloor schlägt das am Ende der Planphase selbst vor. In einem strikten Claude-Code-Lauf ist der neue Chat **Pflicht**, auch mit Sonnet: Die Bau-Agenten, die Shopfloor am Ende des Plans registriert, sieht Claude Code erst in einer neuen Sitzung, deshalb hält der Plan-Chat dort an. Die Hauptunterhaltung lebt den ganzen Lauf und liest bei jedem Schritt ihren wachsenden Kontext neu, deshalb ist sie der größte Kostenfaktor. In einem kleinen gemessenen Lauf (3 Tickets, Claude-Desktop-App, OpenTelemetry-Schätzung) lag die Hauptsitzung auf Opus bei etwa 1,40 USD und alle drei Subagenten zusammen bei etwa 0,054 USD, rund 96 % der Schätzung; ein zweiter Lauf (2 Tickets, Terminal-CLI, Opus) kam auf etwa 1,20 USD. Das sind `cost.usage`-Schätzungen, keine Abo-Abbuchungen, aus zwei kleinen Läufen; bei größeren Projekten verschiebt sich der Anteil zu den Subagenten. Ein A/B-Vergleich desselben 3-Ticket-Laufs mit der Hauptsitzung auf **Sonnet** kam auf etwa 0,68 USD statt etwa 1,45 USD auf Opus — rund 53 % weniger. Details: [measuring-cost.md](docs/autopilot/measuring-cost.md).
 - **Budget.** `python3 .autopilot/ap.py budget --tokens N` verhindert den Start neuer Tickets, sobald die bekannten Eingabe- und Ausgabe-Tokens N erreichen.
-- **Messen.** `python3 skills/autopilot/tools/measure-run.py <Projektordner>` liest die Claude-Code-Logs; auch das Dashboard zeigt den Token-Verbrauch.
+- **Messen.** `python3 skills/shopfloor/tools/measure-run.py <Projektordner>` liest die Claude-Code-Logs; auch das Dashboard zeigt den Token-Verbrauch.
 - **Aufgaben groß lassen.** Verlange kein Review nach jeder Aufgabe und vermeide parallele Läufe in einem gemeinsamen Baum: Sie kosten mehr, als sie sparen.
 - Das Modell-Routing gilt nur für Subagenten, nicht für das Modell, das du für die Hauptsitzung gewählt hast.
 
@@ -521,7 +521,7 @@ Woher die Route kommt — für Anthropic, eine Zone aus einer Datei und ein Tick
 
 ## Schlüssel, Passwörter und Zugänge
 
-Autopilot **fragt nie nach Schlüsseln, Tokens oder Passwörtern** — nur danach, welchen Dienst du nutzen willst und ob du dort ein Konto hast.
+Shopfloor **fragt nie nach Schlüsseln, Tokens oder Passwörtern** — nur danach, welchen Dienst du nutzen willst und ob du dort ein Konto hast.
 
 - die Frage lautet „nehmen wir Zahlungen über Stripe oder PayPal?“, nicht „schick mir den Schlüssel“;
 - der Code bekommt einen Variablennamen — `STRIPE_SECRET_KEY`, und den Wert trägst du selbst in `.env` ein;
@@ -532,7 +532,7 @@ Schickst du doch einen Schlüssel in den Chat, landet er in **keiner Datei**: Be
 
 ---
 
-## Was Autopilot nie tut
+## Was Shopfloor nie tut
 
 - schreibt Code, bevor es eine Spezifikation gibt;
 - streicht deine Anforderungen — das kannst nur du;
@@ -550,7 +550,7 @@ Schickst du doch einen Schlüssel in den Chat, landet er in **keiner Datei**: Be
 **Nur `update` aktualisiert.** Installiere den Skill nicht mit dem Befehl aus „Installation“ neu — der ist für die erste Installation; fürs Aktualisieren gibt es einen eigenen Befehl:
 
 ```bash
-npx skills update autopilot -g
+npx skills update shopfloor -g
 ```
 
 Das Flag `-g` gilt für eine globale Installation. Bei einer Projektinstallation führe den Befehl ohne Flag im Ordner dieses Projekts aus.
@@ -558,12 +558,12 @@ Das Flag `-g` gilt für eine globale Installation. Bei einer Projektinstallation
 Wenn du lieber kein Terminal öffnen willst, füge das deinem Agenten ein:
 
 ```
-Aktualisiere den Skill Autopilot auf die neueste Version. Führe im Terminal aus:
+Aktualisiere den Skill Shopfloor auf die neueste Version. Führe im Terminal aus:
 
-npx skills update autopilot -g
+npx skills update shopfloor -g
 
 Wenn dort steht, dass alles aktuell ist, die Version aber trotzdem alt bleibt, installiere neu:
-npx skills remove autopilot -g -y && npx skills add mrAibo/Autopilot --skill autopilot -g -y -a <setz dich selbst ein: claude-code, cursor, codex>
+npx skills remove autopilot -g -y && npx skills add mrAibo/Shopfloor --skill shopfloor -g -y -a <setz dich selbst ein: claude-code, cursor, codex>
 
 Wenn du fertig bist, sag mir in einer Zeile, was aktualisiert wurde, und erinnere mich daran, die Sitzung neu zu starten.
 ```
@@ -581,14 +581,14 @@ npx skills remove autopilot -g
 **Wenn der Skill sich wie eine alte Version verhält.** `update` vergleicht die Version der Quelle, nicht die Dateien auf der Festplatte: Wurde die lokale Kopie bearbeitet oder ist sie beschädigt, meldet er „alles aktuell“ und tut nichts. Abhilfe schafft eine Neuinstallation:
 
 ```bash
-npx skills remove autopilot -g -y && npx skills add mrAibo/Autopilot --skill autopilot -g -y -a claude-code
+npx skills remove autopilot -g -y && npx skills add mrAibo/Shopfloor --skill shopfloor -g -y -a claude-code
 ```
 
 Damit der Agent die neue Version sieht, **starte die Sitzung neu** — Skills werden beim Start geladen.
 
 ### Woran du erkennst, dass eine neue Version erschienen ist
 
-Zu Beginn jedes Baus vergleicht Autopilot seine Version mit diesem Repository und teilt dir, falls eine neue erschienen ist, in einer Zeile mit, mit welchem Befehl du aktualisierst. Was sich geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Mitten im Bau aktualisiert sich der Skill nie.
+Zu Beginn jedes Baus vergleicht Shopfloor seine Version mit diesem Repository und teilt dir, falls eine neue erschienen ist, in einer Zeile mit, mit welchem Befehl du aktualisierst. Was sich geändert hat, steht in [CHANGELOG.md](CHANGELOG.md). Mitten im Bau aktualisiert sich der Skill nie.
 
 Die Prüfung ist eine einzige Anfrage an GitHub pro Bau und sendet überhaupt keine Daten; ohne Internet bleibt sie stumm. Zum Abschalten: die Umgebungsvariable `AUTOPILOT_NO_UPDATE_CHECK=1`.
 
@@ -597,7 +597,7 @@ Die Prüfung ist eine einzige Anfrage an GitHub pro Bau und sendet überhaupt ke
 ## Was im Repository liegt
 
 ```
-skills/autopilot/
+skills/shopfloor/
 ├── SKILL.md                    ← Orchestrator: Reihenfolge der Phasen, Gates, Regeln, die nie gebrochen werden
 ├── phases/                    ← Phasenregeln, jeweils eine gelesen, wenn die Phase beginnt
 │   ├── 0-modes.md              Modi und Tiefe, die Eröffnungsnachricht
@@ -634,12 +634,12 @@ CHANGELOG.md                     ← was neu ist, nach Version
 
 Der Agent liest die Dateien in `phases/` einzeln und erst, wenn die passende Phase beginnt — sein Gedächtnis enthält also immer genau das, was gerade gebraucht wird. Alles, was nur in seltenen Fällen nötig ist — Nachbesserung, Fortsetzen, Belastungstest der Idee — liegt in eigenen Dateien und wird erst geöffnet, wenn dieser Fall eintritt. Die Gründe hinter den Entscheidungen stehen in `docs/`, nicht in den Anweisungen: Der Agent braucht sie nicht, und sie würden bei jedem Schritt Kosten verursachen.
 
-Alles ist schlichtes Markdown. Du kannst es öffnen und lesen: [skills/autopilot/SKILL.md](skills/autopilot/SKILL.md).
+Alles ist schlichtes Markdown. Du kannst es öffnen und lesen: [skills/shopfloor/SKILL.md](skills/shopfloor/SKILL.md).
 
-Die Testsuite hat <!-- tests:count -->1413<!-- /tests:count --> `unittest`-Tests (`python3 -m unittest discover -s tests`); die Zahl trägt `skills/autopilot/tools/test_count.py --write` ein.
+Die Testsuite hat <!-- tests:count -->1413<!-- /tests:count --> `unittest`-Tests (`python3 -m unittest discover -s tests`); die Zahl trägt `skills/shopfloor/tools/test_count.py --write` ein.
 
 ---
 
 ## Lizenz
 
-Inspiriert vom [ursprünglichen Autopilot-Projekt](https://github.com/nick-vels/skills); dieser Fork wird unabhängig entwickelt. Der ursprüngliche Copyright-Hinweis bleibt, wie es die Bedingungen verlangen, in der [MIT-Lizenz](LICENSE) erhalten.
+Inspiriert vom [ursprünglichen Shopfloor-Projekt](https://github.com/nick-vels/skills); dieser Fork wird unabhängig entwickelt. Der ursprüngliche Copyright-Hinweis bleibt, wie es die Bedingungen verlangen, in der [MIT-Lizenz](LICENSE) erhalten.

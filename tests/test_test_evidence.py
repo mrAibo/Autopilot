@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] /
-                       "skills" / "autopilot" / "tools"))
+                       "skills" / "shopfloor" / "tools"))
 import gate_sign
 import test_evidence
 import worktrees

@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const page = fs.readFileSync(path.join(__dirname, '..', 'skills', 'autopilot',
+const page = fs.readFileSync(path.join(__dirname, '..', 'skills', 'shopfloor',
     'phases', 'dashboard-template.html'), 'utf8');
 const scripts = [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1]);

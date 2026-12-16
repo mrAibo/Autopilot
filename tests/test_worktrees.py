@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-TOOLS = Path(__file__).resolve().parents[1] / "skills" / "autopilot" / "tools"
+TOOLS = Path(__file__).resolve().parents[1] / "skills" / "shopfloor" / "tools"
 sys.path.insert(0, str(TOOLS))
 import worktrees
 

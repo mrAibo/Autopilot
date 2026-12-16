@@ -1,6 +1,6 @@
 # Trusted Cargo integration tests (post-2.3 development)
 
-Autopilot can verify a **single operator-approved, baseline-tracked Rust
+Shopfloor can verify a **single operator-approved, baseline-tracked Rust
 integration test** in a Git-isolated ticket. This is an optional general-purpose
 language adapter, independent of any other application.
 

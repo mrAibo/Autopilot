@@ -4,7 +4,7 @@ import os
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, "skills", "autopilot")
+SKILL = os.path.join(ROOT, "skills", "shopfloor")
 
 # Обычный прогон на Claude Code читает эти файлы (без audit, 5-host-codex, 0-resume, rationalizations, 2-adversarial и вынесенных).
 NORMAL_PATH = (["SKILL.md"]
@@ -27,7 +27,7 @@ MOVED_LINES = [
     ('4-plan-strict.md', '262b67450225970ae7b753b462d3455535070914cf3c23591b34afa8a3755aec', '1. Write `.autopilot/model-capabilities.'),
     ('4-plan-strict.md', 'f530a94a099fc52339e8c5087f1bb0086f052dd4f54c9f6ee79be0203a9be0e4', '2. Both hooks: `python3 .autopilot/claud'),
     ('4-plan-strict.md', '5be85912698963684d69165367f27753447639d791336e6ee288f74eafb99506', '3. No new commit — `.claude/` and the ro'),
-    ('4-plan-strict.md', '097d58871e0004599b600ad850f1de1b1020f784001444c3a50ea072b66f7e69', '   «Агенты сборки зарегистрированы, но C'),
+    ('4-plan-strict.md', 'dcd7b12e2e92507104fc2fefc9864efbb4ef71cd6e7cabd1e0edf491e47b4add', '   «Агенты сборки зарегистрированы, но C'),
     ('4-plan-strict.md', '34f5cb87527f8f7fbd6e6e95091c9c200a35efe0c923d2decd742b99983533bf', 'In every mode, full included, this is a '),
     ('4-plan-opus.md', '3de380f291b48124030e884739a66e380db59cce923fd7c7491f7a6f137ab4d7', "- **Opus is the user's call, never the r"),
     ('5-sequential-host.md', '650c2562b8da4fb859a16e8f1f6485c2eb197d1aca66bc9885e48d70a0df391e', '**Explicit R03 exception when native nam'),

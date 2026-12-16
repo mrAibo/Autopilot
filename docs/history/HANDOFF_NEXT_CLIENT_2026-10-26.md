@@ -7,13 +7,13 @@
 **Workstation:** <HOST>, `<REPO_DIR>`
 **Published baseline:** `v2.3.0`, product commit `90cf259b8919e512d22b518e9fe8c9c45b1744a5`. **Post-release fix already merged on main:** `54d8ca32d191aa98ed11246ad0fd86b2d5f76590` ([PR #33](https://github.com/mrAibo/Autopilot/pull/33), 4/4 GitHub CI; Windows Python 3.13 local 320/320). Do not change the published tag.
 **Continue from:** clean, synchronized `main` on <HOST>. The strict-to-sequential switch is **already implemented and applied** to FBreaderREA; next work is host-attested Rust tests and safe dirty-repo onboarding, not another switch rewrite.
-**Mandatory reading:** `docs/history/STATUS.md`, `brief.md`, `docs/history/HANDOFF.md`, `docs/autopilot/release-readiness.md`, `docs/autopilot/sequential-host.md`, `skills/autopilot/phases/0-resume.md`.
+**Mandatory reading:** `docs/history/STATUS.md`, `brief.md`, `docs/history/HANDOFF.md`, `docs/autopilot/release-readiness.md`, `docs/autopilot/sequential-host.md`, `skills/shopfloor/phases/0-resume.md`.
 
 ## 1. What is released and what remains unverified
 
 Codex 2.3.0 is a **limited sequential-host release**: one isolated Git ticket, pre-existing host-owned Python unittest evidence, conservative acceptance. Codex GUI **does not prove native named subagent model/effort/cwd**, so fail closed instead of inventing a worker or replacing it with a generic one.
 
-Claude Desktop and Claude Code CLI are installed on <HOST> (Desktop `3.6556.2.0`, CLI `2.1.302`), the global `~/.claude/skills/autopilot` Junction exists, and the CLI is logged in via OAuth; subscription entitlement and actual child model/effort remain unverified. No extra paid API calls should be made for smoke testing without explicit approval and a subscription-only cost boundary. `ANTHROPIC_API_KEY` was not present.
+Claude Desktop and Claude Code CLI are installed on <HOST> (Desktop `3.6556.2.0`, CLI `2.1.302`), the global `~/.claude/skills/shopfloor` Junction exists, and the CLI is logged in via OAuth; subscription entitlement and actual child model/effort remain unverified. No extra paid API calls should be made for smoke testing without explicit approval and a subscription-only cost boundary. `ANTHROPIC_API_KEY` was not present.
 
 ## 2. Actual Codex failure reported by owner
 

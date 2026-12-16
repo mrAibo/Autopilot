@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
-                       "skills" / "autopilot" / "tools"))
+                       "skills" / "shopfloor" / "tools"))
 import dashboard_upgrade as upgrade
 
 
@@ -21,7 +21,7 @@ class DashboardUpgradeTest(unittest.TestCase):
         self.page = self.ap / "dashboard.html"
         self.state = self.ap / "state.js"
         self.template = Path(__file__).resolve().parents[1] / \
-            "skills" / "autopilot" / "phases" / "dashboard-template.html"
+            "skills" / "shopfloor" / "phases" / "dashboard-template.html"
         self.page.write_text(
             "<html><script>/*STATE-BEGIN*/window.STATE=" +
             json.dumps({"slug": "synthetic", "rev": 1}) +

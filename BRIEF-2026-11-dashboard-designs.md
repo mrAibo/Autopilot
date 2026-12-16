@@ -1,7 +1,7 @@
 # Бриф — Autopilot: дашборд с шестью дизайнами и кнопками
 
 Дата: 2026-11-19
-Основа: разбор боевого шаблона `skills/autopilot/phases/dashboard-template.html` (коммит `0bfb36d`), витрина шести дизайнов `mockups/dashboard-2026/` и три макета одной страницы `mockups/dashboard-single-page/` (2026-11-18). Что внутри шаблона на самом деле делает код, проверено чтением по названиям и документу `docs/autopilot/dashboard-views.md`, не запуском.
+Основа: разбор боевого шаблона `skills/shopfloor/phases/dashboard-template.html` (коммит `0bfb36d`), витрина шести дизайнов `mockups/dashboard-2026/` и три макета одной страницы `mockups/dashboard-single-page/` (2026-11-18). Что внутри шаблона на самом деле делает код, проверено чтением по названиям и документу `docs/autopilot/dashboard-views.md`, не запуском.
 Требование из этого брифа может снять только пользователь.
 Запускать после коммита чужих правок и `mockups/dashboard-2026/` (рабочая папка чистая, иначе `ap.py doctor` откажет).
 

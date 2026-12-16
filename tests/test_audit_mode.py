@@ -1,10 +1,10 @@
-"""Contract for the read-only `/autopilot audit` mode (docs-only feature)."""
+"""Contract for the read-only `/shopfloor audit` mode (docs-only feature)."""
 import re
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = ROOT / "skills" / "autopilot"
+SKILL_DIR = ROOT / "skills" / "shopfloor"
 
 
 def read(rel):
@@ -13,18 +13,18 @@ def read(rel):
 
 class AuditModeTests(unittest.TestCase):
     def setUp(self):
-        self.phase = read("skills/autopilot/phases/audit.md")
-        self.prompt = read("skills/autopilot/prompts/audit.md")
+        self.phase = read("skills/shopfloor/phases/audit.md")
+        self.prompt = read("skills/shopfloor/prompts/audit.md")
 
     def test_skill_routes_audit_to_its_phase(self):
-        skill = read("skills/autopilot/SKILL.md")
+        skill = read("skills/shopfloor/SKILL.md")
         self.assertIn("[`phases/audit.md`](phases/audit.md)", skill)
         self.assertIn("instead of every phase below", skill)
-        self.assertIn("| `phases/audit.md` — instead of all phases, on `/autopilot audit`", skill)
+        self.assertIn("| `phases/audit.md` — instead of all phases, on `/shopfloor audit`", skill)
         self.assertIn("audit[: фокус]", skill.split("\n---", 1)[0])
         for word in ("«аудит»", "«Audit»"):
             self.assertIn(word, skill)
-        self.assertIn("phases/audit.md", read("skills/autopilot/phases/0-modes.md"))
+        self.assertIn("phases/audit.md", read("skills/shopfloor/phases/0-modes.md"))
 
     def test_phase_states_read_only_contract_and_report_path(self):
         for needle in ("No edits, no commits", "no installs, no network",
@@ -78,8 +78,8 @@ class AuditModeTests(unittest.TestCase):
             self.assertIn(field, template)
 
     def test_bridge_to_build_uses_only_ticked_items(self):
-        self.assertIn("/autopilot .autopilot/audits/", self.phase)
-        manifest = read("skills/autopilot/phases/1-manifest.md")
+        self.assertIn("/shopfloor .autopilot/audits/", self.phase)
+        manifest = read("skills/shopfloor/phases/1-manifest.md")
         self.assertIn("**only the ticked items**", manifest)
         self.assertIn("`- [x] **A##**`", manifest)
         self.assertIn("Unticked items are **out of scope**", manifest)
@@ -87,7 +87,7 @@ class AuditModeTests(unittest.TestCase):
 
     def test_user_guide_exists_and_links_resolve(self):
         guide = read("docs/autopilot/audit.md")
-        self.assertIn("/autopilot audit", guide)
+        self.assertIn("/shopfloor audit", guide)
         self.assertIn(".autopilot/audits/", guide)
         for link in re.findall(r"\]\((\.\./[^)]+)\)", guide):
             self.assertTrue((ROOT / "docs/autopilot" / link).resolve().is_file(), link)

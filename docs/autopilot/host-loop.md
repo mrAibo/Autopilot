@@ -1,7 +1,7 @@
 # Bounded host lifecycle loop (2.3.0-dev)
 
 `host_loop.py` is an **optional operator-invoked host-only coordinator** for
-strict isolated Autopilot runs. It chains already-implemented controller
+strict isolated Shopfloor runs. It chains already-implemented controller
 transitions across a small bounded number of steps. **It never directly
 launches Codex, Claude, another agent, or a paid inference call.** However,
 approved host-side Python test modules are executable code, and may themselves

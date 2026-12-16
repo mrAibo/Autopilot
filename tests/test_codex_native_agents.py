@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
-                       "skills" / "autopilot" / "tools"))
+                       "skills" / "shopfloor" / "tools"))
 import codex_native_agents as native
 import agent_profiles
 

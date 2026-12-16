@@ -270,7 +270,7 @@ class ContextHintLine(Project):
         out = self.h.init()
         self.assertEqual(len(self.arrows(out)), 1, out)
         self.assertIn("200 тыс.", out)
-        self.assertIn("/autopilot", self.arrows(out)[0])
+        self.assertIn("/shopfloor", self.arrows(out)[0])
         for sid in ("build", "review", "final"):
             code, out = self.h.ap("stage", sid)
             self.assertEqual((code, len(self.arrows(out))), (0, 1), out)

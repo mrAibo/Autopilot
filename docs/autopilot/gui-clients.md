@@ -1,6 +1,6 @@
-# Autopilot 2.3: Codex GUI, Codex CLI and Claude Code
+# Shopfloor 2.3: Codex GUI, Codex CLI and Claude Code
 
-Autopilot is a **skill and project-state protocol**, not a command-line-only application. The same `SKILL.md`, phase files, `ap.py` state, dashboard and verification gates should be usable by both the desktop/GUI host and command-line host.
+Shopfloor is a **skill and project-state protocol**, not a command-line-only application. The same `SKILL.md`, phase files, `ap.py` state, dashboard and verification gates should be usable by both the desktop/GUI host and command-line host.
 
 ## Read-only runtime qualification, 2026-10-26 (not GUI E2E)
 
@@ -22,7 +22,7 @@ Claude Code subagent E2E was possible during this read-only qualification.
 
 An R03 fail-open condition was found and repaired in the **optional**
 Claude Code `PreToolUse` guard: an existing but unreadable, malformed,
-redirected or structurally empty Autopilot `state.js` previously looked
+redirected or structurally empty Shopfloor `state.js` previously looked
 equivalent to no active strict run, which could allow a generic `Agent` /
 `Task` launch. Now malformed existing state denies agent dispatch; a
 project without `state.js` or an explicitly non-strict/finished valid
@@ -77,7 +77,7 @@ subagents or authenticated human consent from a CLI flag alone.
 
 | Host | Skill workflow | Model-aware dispatch | Validation status |
 |---|---|---|---|
-| Codex desktop app / graphical interface | Shared Autopilot skill instructions, project files and dashboard | Native named subagents **not available in the user-tested GUI session**; safe host-side fallback: explicitly selected `--sequential-host` with one task and trusted Git/tests; real pinned CLI worker execution currently blocked | **GUI test performed 2026-10-25: fail-closed, no named child**; full GUI end-to-end still unverified |
+| Codex desktop app / graphical interface | Shared Shopfloor skill instructions, project files and dashboard | Native named subagents **not available in the user-tested GUI session**; safe host-side fallback: explicitly selected `--sequential-host` with one task and trusted Git/tests; real pinned CLI worker execution currently blocked | **GUI test performed 2026-10-25: fail-closed, no named child**; full GUI end-to-end still unverified |
 | Codex CLI | Same skill instructions and project files | Explicit `codex exec` model/effort process via `codex_dispatch.py`, with isolated worktree and JSON usage | CLI 0.165.0-alpha.1 login, real Luna Low inference and a disposable code-edit / host-tested / accepted worktree E2E verified on Windows; GUI host remains unverified |
 | Claude Code (terminal or supported graphical host) | Same skill instructions loaded from `.claude/skills/` | Native pinned `.claude/agents/*.md`, model/effort fields and optional strict `PreToolUse` guard; see [Claude Code qualification](claude-code.md) | Offline profile + guard tests only; **native CLI/GUI behavior and subscription billing unverified on <HOST>** |
 | Claude general chat app without code execution / filesystem tools | Can read project docs if attached, but cannot run the local workflow | No supported local dispatch guarantee | **Not equivalent to Claude Code** |
@@ -86,15 +86,15 @@ subagents or authenticated human consent from a CLI flag alone.
 
 ## Existing installations: no second copies
 
-As approved by the owner on 2026-10-25, the old global Autopilot 2.2 directory was removed. Three global skill discovery paths now point by Windows Junction **directly to the one development checkout** `<REPO_DIR>\skills\autopilot`: `<USER_HOME>\.agents\skills\autopilot`, `<USER_HOME>\.claude\skills\autopilot`, and `<USER_HOME>\.codex\skills\autopilot`. After the scoped release update, each Junction exposes the same real `SKILL.md` with `metadata.version: "2.3.0"` (previously `2.3.0-dev`). The obsolete global installer lock entry for `nick-vels/skills` was removed without altering the other skills. This proves working filesystem links, **not** live GUI discovery; restart a host session and verify.
+As approved by the owner on 2026-10-25, the old global Shopfloor 2.2 directory was removed. Three global skill discovery paths now point by Windows Junction **directly to the one development checkout** `<REPO_DIR>\skills\shopfloor`: `<USER_HOME>\.agents\skills\shopfloor`, `<USER_HOME>\.claude\skills\shopfloor`, and `<USER_HOME>\.codex\skills\shopfloor`. After the scoped release update, each Junction exposes the same real `SKILL.md` with `metadata.version: "2.3.0"` (previously `2.3.0-dev`). The obsolete global installer lock entry for `nick-vels/skills` was removed without altering the other skills. This proves working filesystem links, **not** live GUI discovery; restart a host session and verify.
 
-The `mrAibo/Autopilot` repository has two tracked Git symlinks:
-- `.agents/skills/autopilot` → `../../skills/autopilot`
-- `.claude/skills/autopilot` → `../../.agents/skills/autopilot`
+The `mrAibo/Shopfloor` repository has two tracked Git symlinks:
+- `.agents/skills/shopfloor` → `../../skills/shopfloor`
+- `.claude/skills/shopfloor` → `../../.agents/skills/shopfloor`
 
 When Git is checked out on Windows with `core.symlinks=false`, the two tracked **repository-local** skill links can be plain-text placeholders rather than loadable skill directories. The separately verified **global Junctions** above bypass that issue without any copied skill files; the disposable GUI test workspace also uses Junctions to the same source.
 
-For this development checkout, first check the repository is clean, then use `git -C <REPO_DIR> pull --ff-only` to update the working branch. The global Junctions expose changes immediately to new host sessions. Do **not** run `npx skills update autopilot -g` on this developer-linked preview: it may replace it with the published main-branch release. For a separate clean installation, use the supported `npx skills add mrAibo/Autopilot` workflow after the release has been merged. The global Junctions on <HOST> should remain untouched.
+For this development checkout, first check the repository is clean, then use `git -C <REPO_DIR> pull --ff-only` to update the working branch. The global Junctions expose changes immediately to new host sessions. Do **not** run `npx skills update shopfloor -g` on this developer-linked preview: it may replace it with the published main-branch release. For a separate clean installation, use the supported `npx skills add mrAibo/Shopfloor` workflow after the release has been merged. The global Junctions on <HOST> should remain untouched.
 
 ## Owner's actual graphical Codex named-agent test (2026-10-25)
 
@@ -114,7 +114,7 @@ in this particular session. It does **not** establish that future Codex
 versions, different session capability flags or all users lack custom agent
 selection. The upstream native tool schemas expose `agent_type`, model and
 reasoning effort conditionally; investigate runtime flags/permissions and
-version differences before retrying. Autopilot must continue to fail closed
+version differences before retrying. Shopfloor must continue to fail closed
 and must not silently substitute a generic inheriting parent-model child.
 
 **Safe operational option:** Use Codex GUI as the interface, then explicitly
@@ -166,27 +166,27 @@ Only after `ap.py init` created `.autopilot`. This writes `.autopilot/model-capa
 
 Project Dashboards are **copies** of the skill template, not Junctions. The installed skill can be version 2.3 while an existing project still serves 2.2 HTML until explicitly refreshed. Use:
 
-    py -3 <REPO_DIR>\skills\autopilot\tools\dashboard_upgrade.py --project <OTHER_PROJECT_DIR>
+    py -3 <REPO_DIR>\skills\shopfloor\tools\dashboard_upgrade.py --project <OTHER_PROJECT_DIR>
 
 The standalone upgrader requires a valid existing .autopilot/state.js, refuses mismatched project identity, backs up the old Dashboard under the user's temporary directory, and atomically replaces only the HTML while embedding the current snapshot. Reload the browser tab. It never changes an active application or task ledger. This was confirmed on the synthetic test suite and the real WEG_HomeManager local Dashboard (rev 41, two tickets) with a successful headless Chrome DOM read.
 
 ## Explicit single-session host fallback
 
-A **new** run may choose [`--sequential-host`](sequential-host.md) when the named child is unsupported. Autopilot enforces exactly one in-progress/prepared task and independently re-runs unchanged baseline Python unittests before accepting Git changes; the Dashboard labels the mode and warns that GUI model/Effort are **not verified**. This does **not** enable blocked `gui_bridge --execute` nor prove native child-agent identity. The host must independently confirm which model is selected and whether its use is covered by the owner's subscription; otherwise stop any model work. This host/Git path is regression-tested in disposable repos only; real Codex GUI end-to-end remains unverified.
+A **new** run may choose [`--sequential-host`](sequential-host.md) when the named child is unsupported. Shopfloor enforces exactly one in-progress/prepared task and independently re-runs unchanged baseline Python unittests before accepting Git changes; the Dashboard labels the mode and warns that GUI model/Effort are **not verified**. This does **not** enable blocked `gui_bridge --execute` nor prove native child-agent identity. The host must independently confirm which model is selected and whether its use is covered by the owner's subscription; otherwise stop any model work. This host/Git path is regression-tested in disposable repos only; real Codex GUI end-to-end remains unverified.
 
 ## Expected GUI user journey
 
 1. Open the target project in the existing Codex/Claude Code graphical application.
-2. Confirm the `autopilot` skill is visible (not a Windows text-file placeholder), then invoke `/autopilot` or the host-supported skill selector. Restart a session if the host caches skills.
+2. Confirm the `autopilot` skill is visible (not a Windows text-file placeholder), then invoke `/shopfloor` or the host-supported skill selector. Restart a session if the host caches skills.
 3. Run project preflight. Select manual or strict execution modes; use the host's **own** model picker and approval flow.
-4. Autopilot manages specification, tasks, scheduler, detached Git worktrees and dashboard through project files. The GUI agent executes the approved actions using its native tools.
+4. Shopfloor manages specification, tasks, scheduler, detached Git worktrees and dashboard through project files. The GUI agent executes the approved actions using its native tools.
 5. Native named subagents must be discovered in the host session with the approved model/effort. If not, choose the explicit [`--sequential-host` workflow](sequential-host.md) only after reviewing host model/effort and subscription exposure; **never silently inherit a costly parent model or claim verified child dispatch**.
 6. At acceptance, check actual tests, Git commits, requirements and G1–G4 gates. Persist `docs/history/STATUS.md` and `PROGRESS.md`.
 
 ## Host-side lifecycle controller (not GUI agent dispatch)
 
 `controller.py` implements a safe, bounded, operator-invoked transition loop
-for a strict isolated Autopilot run. Read-only default; `--advance` applies
+for a strict isolated Shopfloor run. Read-only default; `--advance` applies
 one Git/state/test step, never calls a model or accepts unverified evidence.
 This gives both GUI hosts a shared file-driven workflow, but is not native
 GUI child-agent dispatch. It is tested on two actual disposable Git worktrees,

@@ -367,7 +367,7 @@ class DashboardCacheColumn(unittest.TestCase):
 
 class ExecutorPromptAndDocs(unittest.TestCase):
     def test_executor_prompt_has_quiet_output_rule_and_keeps_the_exit_code_rule(self):
-        text = pathlib.Path(ROOT, "skills", "autopilot", "prompts", "executor.md").read_text(encoding="utf-8")
+        text = pathlib.Path(ROOT, "skills", "shopfloor", "prompts", "executor.md").read_text(encoding="utf-8")
         self.assertIn("тихом режиме", text)
         self.assertIn("полный лог читай, только если красное", text)
         self.assertIn("pipefail", text)

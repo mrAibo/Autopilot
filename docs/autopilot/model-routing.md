@@ -1,8 +1,8 @@
-# Adaptive model routing (Autopilot 2.3+; model-only capability path)
+# Adaptive model routing (Shopfloor 2.3+; model-only capability path)
 
-Autopilot routes *executor tasks*, not its user's main model. The orchestrator may run on a powerful model while a document-writing subagent uses a cheaper model with low effort. No executor should silently inherit the orchestrator's model.
+Shopfloor routes *executor tasks*, not its user's main model. The orchestrator may run on a powerful model while a document-writing subagent uses a cheaper model with low effort. No executor should silently inherit the orchestrator's model.
 
-Implementation: `skills/autopilot/tools/model_router.py`. The library is Python-standard-library-only; it does **not** create agents and does not by itself guarantee that the host obeys the choice.
+Implementation: `skills/shopfloor/tools/model_router.py`. The library is Python-standard-library-only; it does **not** create agents and does not by itself guarantee that the host obeys the choice.
 
 ## Model-only routing when a harness cannot set effort (2026-10-27)
 
@@ -215,7 +215,7 @@ When `ap.py ticket NN route ...` runs, it generates the executor profile, saves 
 python .autopilot/claude_agent_guard.py --install-hook --root .
 ```
 
-This opt-in command merges a project hook into `.claude/settings.json`, preserving unrelated settings. During an unfinished `strictRouting` run it denies generic `Agent`/`Task` calls, premium/inherited profiles, explicit model/effort overrides, missing capability entries, and executor profiles whose hash no longer matches the approved route. The `SubagentStart` event **cannot** prevent spawning; `PreToolUse` can deny a tool invocation. Hooks can be disabled or bypassed by the host, so this is not a sandbox/security guarantee. Only enable this project-wide guard when you intend to route every subagent through Autopilot definitions; it will intentionally reject generic Explore calls during a strict run.
+This opt-in command merges a project hook into `.claude/settings.json`, preserving unrelated settings. During an unfinished `strictRouting` run it denies generic `Agent`/`Task` calls, premium/inherited profiles, explicit model/effort overrides, missing capability entries, and executor profiles whose hash no longer matches the approved route. The `SubagentStart` event **cannot** prevent spawning; `PreToolUse` can deny a tool invocation. Hooks can be disabled or bypassed by the host, so this is not a sandbox/security guarantee. Only enable this project-wide guard when you intend to route every subagent through Shopfloor definitions; it will intentionally reject generic Explore calls during a strict run.
 
 **Advisor caveat:** the advisor is a server-side tool; subagents inherit the `advisorModel` setting and `is_allowed_subagent_model` does not see it, so this gate cannot block it. Set `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1` for a strict build (see [claude-code.md](claude-code.md)). The same hook also rejects `git stash`, `git reset` and `git checkout --` in subagent Bash calls; a command hidden in a script or `eval` is not caught.
 
@@ -245,7 +245,7 @@ Default concurrency is two, with a hard policy maximum of three; never launch ag
 
 ## Main session model
 
-Routing covers subagents only; the model of your main session is your choice and usually the biggest cost, because it lives through the whole run and re-reads its growing context at every step. For ordinary work run `/autopilot` on Sonnet. Opus is worth it only for a complex or fuzzy idea: (1) start `/autopilot` on Opus through briefing, spec and plan (`check-plan` green, plan approved); (2) open a new chat in the same folder with Sonnet selected (desktop: model picker; CLI: `claude --model sonnet` or `/model sonnet` before typing); (3) type `/autopilot` — the run resumes at Phase 5 from `.autopilot/` (`phases/0-resume.md`) and the fresh chat starts with a small context. Leave the old chat idle. Phase 4 offers this at the end of the plan. In one small measured run (T13, 3 tickets, Claude desktop app) the main session on Opus was about 1.40 USD and all three subagents together about 0.054 USD (~96 % of the estimate); a terminal run (T15, 2 tickets, Opus) came to about 1.20 USD. These are `cost.usage` estimates, not subscription charges, from small runs; larger projects shift the share toward subagents.
+Routing covers subagents only; the model of your main session is your choice and usually the biggest cost, because it lives through the whole run and re-reads its growing context at every step. For ordinary work run `/shopfloor` on Sonnet. Opus is worth it only for a complex or fuzzy idea: (1) start `/shopfloor` on Opus through briefing, spec and plan (`check-plan` green, plan approved); (2) open a new chat in the same folder with Sonnet selected (desktop: model picker; CLI: `claude --model sonnet` or `/model sonnet` before typing); (3) type `/shopfloor` — the run resumes at Phase 5 from `.autopilot/` (`phases/0-resume.md`) and the fresh chat starts with a small context. Leave the old chat idle. Phase 4 offers this at the end of the plan. In one small measured run (T13, 3 tickets, Claude desktop app) the main session on Opus was about 1.40 USD and all three subagents together about 0.054 USD (~96 % of the estimate); a terminal run (T15, 2 tickets, Opus) came to about 1.20 USD. These are `cost.usage` estimates, not subscription charges, from small runs; larger projects shift the share toward subagents.
 
 ## Development status and limits
 

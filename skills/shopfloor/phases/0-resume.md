@@ -2,7 +2,7 @@
 
 Read only when the project has `.autopilot/state.js` with
 `finishedAt: null` **and no other active writer owns this run**
-(`phases/0-preflight.md`). An empty `/autopilot` invocation in a
+(`phases/0-preflight.md`). An empty `/shopfloor` invocation in a
 new session is an explicit request to resume **this existing project**,
 not to start another run. No agent runs in the background while the
 original conversation is closed.

@@ -10,7 +10,7 @@ from pathlib import Path
 import test_ap
 from test_ap_audit import harness
 
-TOOLS = Path(__file__).resolve().parents[1] / "skills" / "autopilot" / "tools"
+TOOLS = Path(__file__).resolve().parents[1] / "skills" / "shopfloor" / "tools"
 sys.path.insert(0, str(TOOLS))
 import agent_profiles  # noqa: E402
 import model_router as router  # noqa: E402
@@ -60,8 +60,8 @@ class AssessmentFromHeaders(unittest.TestCase):
         self.assertEqual(router.assess_scores(mech)[1], "cheap")
 
     def test_a_sensitive_zone_is_a_floor_the_class_cannot_lower(self):
-        for zone in ("skills/autopilot/tools/gate_sign.py", "skills/autopilot/tools/claude_agent_guard.py",
-                     "skills/autopilot/tools/model_router.py", "skills/autopilot/tools/state_io.py"):
+        for zone in ("skills/shopfloor/tools/gate_sign.py", "skills/shopfloor/tools/claude_agent_guard.py",
+                     "skills/shopfloor/tools/model_router.py", "skills/shopfloor/tools/state_io.py"):
             with self.subTest(zone=zone):
                 scores = router.assess_ticket(ticket([zone], "x", "механический", "обычный"))
                 self.assertGreaterEqual(scores["risk"], 10)
@@ -96,7 +96,7 @@ class AssessmentFromHeaders(unittest.TestCase):
             with self.subTest(zone=zone):
                 self.assertEqual(router.assess_ticket(ticket([zone], "x", "обычный"))["risk"], 0)
         for zone in ("src/auth/", "src/auth_service.py", "payments/", "migrations/", ".env", r"src\auth\x.py",
-                     "skills/autopilot/tools/gate_sign.py", "~/.autopilot/gate.key"):
+                     "skills/shopfloor/tools/gate_sign.py", "~/.autopilot/gate.key"):
             with self.subTest(zone=zone):
                 self.assertEqual(router.assess_ticket(ticket([zone], "x", "обычный"))["risk"], 10)
 

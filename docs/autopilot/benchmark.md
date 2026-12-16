@@ -1,4 +1,4 @@
-> **For the reproducible Autopilot 2.2 vs 2.3-dev R06 offline paired host
+> **For the reproducible Shopfloor 2.2 vs 2.3-dev R06 offline paired host
 > benchmark, see [R06 measurement](r06-offline-benchmark.md).**
 > The historical 1.x vs 2.0 results below used different project modes and
 > normalized token *units*, not a matched 2.2/2.3 provider-billing comparison.
@@ -9,7 +9,7 @@ How to check, on the same brief, that the new version is cheaper and no worse th
 
 ## Brief
 
-`~/Documents/VScode/Autopilot 2 test/brief.md` is the original brief text of the News Search 2 run (2026-09-30) without the addenda, i.e. what the user dictated before the first questions.
+`~/Documents/VScode/Shopfloor 2 test/brief.md` is the original brief text of the News Search 2 run (2026-09-30) without the addenda, i.e. what the user dictated before the first questions.
 
 ## Baseline: version 1.x, News Search 2
 
@@ -30,16 +30,16 @@ The comparison is not perfect: the baseline ran in interview mode with user answ
 
 ## The run
 
-In a **new window** opened in the `Autopilot 2 test` folder:
+In a **new window** opened in the `Shopfloor 2 test` folder:
 
 ```
-/autopilot full brief.md Это контрольный прогон: платные сервисы (Apify, Exa, Firecrawl) и Telegram — только через адаптеры с заглушками, реальных вызовов и отправок не делать.
+/shopfloor full brief.md Это контрольный прогон: платные сервисы (Apify, Exa, Firecrawl) и Telegram — только через адаптеры с заглушками, реальных вызовов и отправок не делать.
 ```
 
 ## What to compare afterwards
 
 ```bash
-python3 tools/measure-run.py "$HOME/Documents/VScode/Autopilot 2 test"
+python3 tools/measure-run.py "$HOME/Documents/VScode/Shopfloor 2 test"
 ```
 
 1. **Total and per-role shares** against the table above. Expected: review + repair well below 26%, orchestrator below 37%.

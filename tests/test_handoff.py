@@ -25,7 +25,7 @@ class Handoff(unittest.TestCase):
         self.planned()
         code, out = self.h.ap("handoff", "--tokens", "200000")
         self.assertEqual(code, 3, out)
-        self.assertIn("/autopilot", out)
+        self.assertIn("/shopfloor", out)
         self.assertEqual([t["status"] for t in self.h.state()["tickets"]], ["pending", "pending"])
 
     def test_continues_below_threshold(self):

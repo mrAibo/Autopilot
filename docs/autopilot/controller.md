@@ -1,7 +1,7 @@
 # Safe host-side controller (2.3.0-dev)
 
 The controller coordinates one safe Git/test/state transition at a time for an
-**existing** Autopilot run in `--strict-routing --isolated-tickets` mode. It uses
+**existing** Shopfloor run in `--strict-routing --isolated-tickets` mode. It uses
 the existing `ap.py` and `scheduler.py` and NEVER launches a model. A missing
 worker or a missing test suite stops execution rather than fabricating success.
 

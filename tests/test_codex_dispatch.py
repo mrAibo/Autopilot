@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "autopilot" / "tools"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "shopfloor" / "tools"
 sys.path.insert(0, str(SKILL))
 import codex_dispatch
 import worktrees
